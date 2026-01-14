@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		
+		<style>
+			#suno{
+				color: blueviolet;
+				background-color: cadetblue;
+			}
+		</style>
+	</head>
+	<body>
+		<h1 id="suno"></h1>
+		<h1 id="boliye"></h1>
+		
+		<button onclick="demo()">fname</button>
+		<button onclick="demo1()">age</button>
+		<button onclick="demo2()">lname</button>
+		
+		<script>
+			let fname = "sneha";
+			let age = "24";
+			let lname ="dharadev";
+			let weight = 55;
+			
+			function demo(){
+				document.getElementById("suno").innerHTML = "my name is"+" "+ fname+" "+lname+".";
+			}
+			function demo1(){
+				document.getElementById("suno").innerHTML = "my age is"+" "+ age +".";
+			}
+			function demo2(){
+				document.getElementById("suno").innerHTML = "my weight is"+" "+ weight+"kg.";
+			}
+		</script>
+		
+	</body>
+</html>

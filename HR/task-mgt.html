@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management - AI HR Summit 2025</title>
+     <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Barba.js for page transitions -->
+    <script src="https://unpkg.com/@barba/core"></script>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Add Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Add AOS CSS CDN for scroll animations -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-barba="wrapper">    
+    <main data-barba="container" data-barba-namespace="task-management">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="nav-logo">AI HR</div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle md:hidden">
+                    <button class="hamburger-btn" id="mobileMenuToggle">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-links hidden md:flex">
+                    <li class="dropdown">
+                        <a href="index.html" class="active">Home</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="home2.html">Home v2</a></li>
+                            <li><a href="#speakers">Speakers</a></li>
+                            <li><a href="#stats">Stats</a></li>
+                            <li><a href="#ai-workforce">AI Workforce</a></li> 
+                        </ul>
+                    </li>
+                    <li class="dropdown megamenu-dropdown">
+                        <a href="#products">Products</a>
+                        <div class="megamenu">
+                            <div class="megamenu-content">
+                                <div class="megamenu-section">
+                                    <h3>Driver Management</h3>
+                                    <ul>
+                                        <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                        <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                        <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                        <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                    </ul>
+                                </div>
+                                <div class="megamenu-section">
+                                    <h3>Field Management</h3>
+                                    <ul>
+                                        <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                        <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                        <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                        <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="#speakers">Speakers</a></li>
+                </ul>
+
+                <!-- Desktop Register Buttons -->
+                <div class="register-btn hidden md:flex">
+                    <a href="login.html" class="btn btn-login">Log in</a>
+                    <a href="register.html" class="btn btn-register">Register for FREE</a>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <div class="mobile-nav-container">
+                    <ul class="mobile-nav-links">
+                        <li class="mobile-dropdown">
+                            <a href="index.html" class="mobile-nav-link active">Home</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="home2.html">Home v2</a></li>
+                                <li><a href="#speakers">Speakers</a></li>
+                                <li><a href="#stats">Stats</a></li>
+                                <li><a href="#ai-workforce">AI Workforce</a></li> 
+                            </ul>
+                        </li>
+                        <li class="mobile-dropdown">
+                            <a href="#products" class="mobile-nav-link">Products</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                        <li><a href="agenda.html" class="mobile-nav-link">Agenda</a></li>
+                        <li><a href="#speakers" class="mobile-nav-link">Speakers</a></li>
+                    </ul>
+                    
+                    <!-- Mobile Register Buttons -->
+                    <div class="mobile-register-btn">
+                        <a href="login.html" class="btn btn-login w-full mb-3">Log in</a>
+                        <a href="register.html" class="btn btn-register w-full">Register for FREE</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-task-mgt py-20">
+            <div class="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-8 items-center">
+                <div class="text-content" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Field Employee Task Management Software</h1>
+                    <p class="mb-6">End-to-end employee task management mobile and web platform for all your needs. From managing the tasks to tracking on-field employees everything in one place.</p>
+                    <div class="cta-buttons flex flex-wrap gap-4">
+                        <a href="#" class="btn btn-primary">Try TrackoField for Free</a>
+                        <a href="#" class="btn btn-secondary">Contact Sales for Pricing</a>
+                    </div>
+                    <p class="mt-4 text-sm text-gray-600">No Credit Card Required</p>
+                </div>
+                <div class="image-content" data-aos="fade-left">
+                    <img src="https://trackobit.com/wp-content/uploads/2025/05/banneerimg.webp" alt="Task Management Software" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Employee Task Management Software Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div class="video-placeholder" data-aos="zoom-in">
+                    <div class="bg-gray-200 rounded-lg h-80 flex items-center justify-center">
+                         <img src="https://startinfinity.s3.us-east-2.amazonaws.com/production/blog/post/5/main/1SvzKctRCi8bwB0QPdOZkBP0pRhsOqZpl0wjs6y0.png" alt="Task Management">
+                    </div>
+                </div>
+                <div class="text-content" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Employee Task Management Software</h2>
+                    <p class="mb-4">One app to manage your entire on-field workforce. TrackoField's task management app and web dashboard is designed for 10x more productivity in the field workforce. The software's USP includes features to verify on-field task completion, real-time tracking, scheduling, and more.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-purple-500 mr-2"></i> Real-Time Data Synchronization</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-purple-500 mr-2"></i> On-The-Go Task Management</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-purple-500 mr-2"></i> Comprehensive Task Reports</li>
+                    </ul>
+                    <a href="#" class="font-semibold hover:underline gradient-text">View All Task Management Features <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Management Solution Offerings -->
+        <section class="py-20">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Task Management Solution Offerings</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">Managing Field Operations and Workforce Has Never Been this Simpler</p>
+                <p class="text-gray-700 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="200">Our task scheduler and tracker offer a wide range of unique features. The best part is every module of TrackoField can be customized as per your business use cases.</p>
+            </div>
+        </section>
+
+        <!-- Features Grid Section -->
+        <section class="py-20 bg-gray-100">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="feature-card bg-white p-6 rounded-lg text-center" data-aos="fade-up">
+                        <div class="mb-4 inline-block">
+                            <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center">
+                                <i class="fas fa-route text-3xl text-purple-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Distance and Duration Breakup</h3>
+                        <p class="text-gray-600">Our smart task management system calculates the total distance and time spent to complete a particular task.</p>
+                        <ul class="mt-4 space-y-2 text-sm text-left">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Keep a Tab on Extra Stoppages</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Smart Geofence Technology</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Accurate Travel Distance</li>
+                        </ul>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="feature-card bg-white p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="mb-4 inline-block">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-tasks text-3xl text-blue-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Ad Hoc Task Allocation</h3>
+                        <p class="text-gray-600">Our task management software for field employees comes in handy to assign urgent tasks and they get notified in real-time.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="feature-card bg-white p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="mb-4 inline-block">
+                            <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-calendar-alt text-3xl text-green-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Calendar Scheduling</h3>
+                        <p class="text-gray-600">Management can use this feature to schedule tasks on a daily, weekly, and monthly basis.</p>
+                        <ul class="mt-4 space-y-2 text-sm text-left">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Add Notes/Sub-tasks</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Get recurring tasks automated</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Set task reminders/alerts</li>
+                        </ul>
+                    </div>
+                    <!-- Feature Card 4 -->
+                    <div class="feature-card bg-white p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="mb-4 inline-block">
+                            <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center">
+                                <i class="fas fa-bullseye text-3xl text-red-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Target vs Achievement</h3>
+                        <p class="text-gray-600">This target management system feature helps the management to get a clear picture of assigned vs. completed tasks.</p>
+                        <ul class="mt-4 space-y-2 text-sm text-left">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Zone-wise Report Generation</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Filter reports as per need</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Get daily progress reports</li>
+                        </ul>
+                    </div>
+                    <!-- Feature Card 5 -->
+                    <div class="feature-card bg-white p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="mb-4 inline-block">
+                            <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center">
+                                <i class="fas fa-check-double text-3xl text-yellow-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Task Achievement</h3>
+                        <p class="text-gray-600">Our employee task tracker keeps a close eye on every on-field employee's performance and appraisal cycle.</p>
+                    </div>
+                    <!-- Feature Card 6 -->
+                    <div class="feature-card bg-white p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="500">
+                        <div class="mb-4 inline-block">
+                            <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center">
+                                <i class="fas fa-bell text-3xl text-indigo-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Real-time Alerts</h3>
+                        <p class="text-gray-600">Get instant notifications for task updates, delays, or completions. Keep everyone in the loop and address issues as they arise.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Task Tracking Software Section -->
+        <section class="py-20 bg-gray-100">
+            <div class="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div class="phone-mockup" data-aos="zoom-in-right">
+                    <img src="https://images.ctfassets.net/nnyjccrtyeph/39NccnC5jwgilYuZY7v467/4740910d2ae855a9cd9f0cda310e955d/How_to_Use_Task_Management_Software_for_Agile_Teams.jpg?w=1250&h=1250&fl=progressive&q=50&fm=jpg" alt="Employee Task Tracking on Phone" class="max-w-sm mx-auto">
+                </div>
+                <div class="text-content" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Employee Task Tracking Software</h2>
+                    <p class="mb-6 text-gray-600">Our employee tracking software not only helps you track your on-field employees' real-time location but also allows you to check their task status, total travel distance, and much more. To ensure 100% transparency, it allows you to cross-check an employee's location with client-provided data.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg feature-card-alt">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-clipboard-list text-2xl text-purple-600"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Custom Forms</h4>
+                            </div>
+                            <p class="text-sm text-gray-600">Create custom forms to collect data in real-time. Supports multiple fields like text, numbers, images, etc.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg feature-card-alt">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-qrcode text-2xl text-blue-600"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Scanner Support</h4>
+                            </div>
+                            <p class="text-sm text-gray-600">Allows your field force to scan barcodes or QR codes and automatically fetch required information.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg feature-card-alt">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-user-plus text-2xl text-green-600"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Self Allocation</h4>
+                            </div>
+                            <p class="text-sm text-gray-600">The software allows employees to self-assign a task and complete it with 100% accuracy.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg feature-card-alt">
+                           <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-2xl text-red-600"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Location Check-in</h4>
+                            </div>
+                            <p class="text-sm text-gray-600">Automatically records the check-in and check-out time and location of your team members.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Work In Harmony Section -->
+        <section class="py-20 bg-purple-section text-white">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Work In Harmony and Boost Efficiency with Automation</h2>
+                <p class="max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">Our automated task management system is designed to perform recurring tasks and save a lot of your time and effort. It helps your team to focus on other important tasks and be more productive.</p>
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <div class="bg-white/10 p-6 rounded-lg" data-aos="fade-right">
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full mr-4" alt="User Avatar">
+                            <div>
+                                <p class="font-bold">Ana de Armas</p>
+                                <p class="text-sm opacity-80">Sales Manager</p>
+                            </div>
+                        </div>
+                        <p class="font-semibold">"TrackoField has been a game-changer for us. The automation features are top-notch."</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-lg" data-aos="fade-up">
+                        <h4 class="font-bold mb-2">Productivity</h4>
+                         <p class="text-4xl font-bold mb-2">$850.00</p>
+                        <p class="text-sm opacity-80">Increased by 25%</p>
+                        <canvas id="productivityChart" class="mt-4"></canvas>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-lg" data-aos="fade-left">
+                        <h4 class="font-bold mb-2">Tasks</h4>
+                        <p class="text-6xl font-bold">18</p>
+                        <p class="opacity-80">Tasks Completed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits of Task Monitoring Software -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Benefits of Task Monitoring Software</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">Our specialized task management software is designed to control the routine tasks, which, in turn, helps your business to make the best use of the available resources and achieve the desired goals.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+                    <div class="p-8 rounded-lg bg-purple-50" data-aos="fade-up">
+                        <i class="fas fa-project-diagram text-4xl text-purple-500 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Workflow Transparency</h3>
+                        <p class="text-gray-600">Achieve complete transparency in your entire workflow. Get to know every detail of a task, from its allocation to its completion time.</p>
+                    </div>
+                    <div class="p-8 rounded-lg bg-blue-50" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-users-cog text-4xl text-blue-500 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Easy Team Collaboration</h3>
+                        <p class="text-gray-600">Our task management solution promotes team collaboration by allowing them to work on a single task from different locations.</p>
+                    </div>
+                    <div class="p-8 rounded-lg bg-green-50" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-tasks text-4xl text-green-500 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Task Progress Tracking</h3>
+                        <p class="text-gray-600">Easily track every on-field and off-field task's progress from a single dashboard. Check who is working on what task and when it is expected to be completed.</p>
+                    </div>
+                    <div class="p-8 rounded-lg bg-red-50" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-chart-line text-4xl text-red-500 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Productivity Enhancement</h3>
+                        <p class="text-gray-600">Get rid of the old-school pen-and-paper method to manage, assign, and track tasks. Automate everything and enhance your productivity.</p>
+                    </div>
+                    <div class="p-8 rounded-lg bg-yellow-50" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-brain text-4xl text-yellow-500 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Data-driven Decision Making</h3>
+                        <p class="text-gray-600">The employee task tracker provides you with 100% accurate data that further helps in making smart and data-driven business decisions.</p>
+                    </div>
+                    <div class="p-8 rounded-lg bg-indigo-50" data-aos="fade-up" data-aos-delay="500">
+                        <i class="fas fa-cogs text-4xl text-indigo-500 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Enhanced Work Efficiency</h3>
+                        <p class="text-gray-600">With our task management software, you can manage your entire on-field and off-field workforce. This helps you to enhance your work efficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What Else Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">What Else Do You Get With Employee Task Management System?</h2>
+                 <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">Our specialized task management software is designed to control the routine tasks, which, in turn, helps your business to make the best use of the available resources and achieve the desired goals.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="extra-card rounded-lg shadow-md overflow-hidden" data-aos="fade-up">
+                        <img src="https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-full h-48 object-cover" alt="Attendance">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Attendance Management Solution</h3>
+                            <a href="#" class="font-semibold hover:underline gradient-text">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <div class="extra-card rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-full h-48 object-cover" alt="Expense">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Expense Management Tool</h3>
+                            <a href="#" class="font-semibold hover:underline gradient-text">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <div class="extra-card rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-full h-48 object-cover" alt="Order">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Order Management Tool</h3>
+                            <a href="#" class="font-semibold hover:underline gradient-text">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <div class="extra-card rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.pexels.com/photos/346748/pexels-photo-346748.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="w-full h-48 object-cover" alt="Monitoring">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Real-time location Monitoring</h3>
+                            <a href="#" class="font-semibold hover:underline gradient-text">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integrations Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Integrate With Your Favorite Apps</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-20" data-aos="fade-up" data-aos-delay="100">Our employee task management software can be easily integrated with any third-party ERP and CRM software.</p>
+                <div class="integration-circle-container relative w-96 h-96 mx-auto" data-aos="zoom-in">
+                    <div class="central-logo absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full flex items-center justify-center shadow-lg" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)">
+                        <span class="text-white text-3xl font-bold">AI HR</span>
+                    </div>
+                    <div class="logo-orbit">
+                        <div class="logo-item" style="--i:0;"><img src="https://www.logo.wine/a/logo/HubSpot/HubSpot-Logo.wine.svg" alt="HubSpot"></div>
+                        <div class="logo-item" style="--i:1;"><img src="https://cdn.worldvectorlogo.com/logos/sap.svg" alt="SAP"></div>
+                        <div class="logo-item" style="--i:2;"><img src="https://cdn.worldvectorlogo.com/logos/salesforce.svg" alt="Salesforce"></div>
+                        <div class="logo-item" style="--i:3;"><img src="https://cdn.worldvectorlogo.com/logos/razorpay.svg" alt="Razorpay"></div>
+                        <div class="logo-item" style="--i:4;"><img src="https://cdn.worldvectorlogo.com/logos/tally.svg" alt="Tally"></div>
+                        <div class="logo-item" style="--i:5;"><img src="https://cdn.worldvectorlogo.com/logos/zoho-1.svg" alt="Zoho CRM"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-20 bg-yellow-section">
+            <div class="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-content" data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Choose TrackoField's Task Management Software?</h2>
+                </div>
+                <div class="text-content" data-aos="fade-left">
+                     <p>Our employee task management software can be easily integrated with any third-party ERP and CRM software.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-100 text-gray-800 py-12 px-8" data-aos="fade-up" data-aos-duration="3000">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <div class="rounded-lg px-2 py-1 text-white font-bold text-lg" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)">AIHR</div>
+                    <span class="ml-2 font-semibold text-gray-800">Human-Centric. AI-Enabled</span>
+                </div>
+                <div class="mb-4 md:mb-0">
+                    <div class="font-bold mb-1 text-gray-800">Contact</div>
+                    <form class="flex flex-col md:flex-row items-center w-full max-w-xl gap-4">
+                        <input type="email" placeholder="Your Email Address" class="w-full md:flex-1 px-4 py-3 rounded-md bg-white text-gray-800 placeholder-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+                        <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-md btn-primary text-white font-bold tracking-widest transition">Sign Up</button>
+                    </form>
+                    <a href="mailto:hello@hrleaders.co" class="hover:text-purple-600 gradient-text">hello@hrleaders.co</a>
+                </div>
+                <div>
+                    <div class="font-bold mb-1 text-gray-800">Follow</div>
+                    <div class="flex gap-3">
+                        <a href="#" class="text-gray-600 hover:text-red-600"><i class="fab fa-youtube fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-blue-700"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-pink-600"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-facebook fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-500 mt-8">
+                HR Leaders is a digital media platform Shaping the Future of Work, for business and for the lasting benefit of society.<br>
+                &copy; 2025 HR Leaders. All Rights Reserved.
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <!-- Add AOS JS CDN and initialize -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // Productivity Chart
+        const ctx = document.getElementById('productivityChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Productivity',
+                        data: [65, 59, 80, 81, 56, 55],
+                        fill: false,
+                        borderColor: 'rgb(167, 139, 250)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                           ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

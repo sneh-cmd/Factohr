@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HR Solutions - HR Management Software</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">AI HR</div>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle md:hidden">
+                <button class="hamburger-btn" id="mobileMenuToggle">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-links hidden md:flex">
+                <li class="dropdown">
+                    <a href="index.html" class="active">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="home2.html">Home v2</a></li>
+                        <li><a href="#speakers">Speakers</a></li>
+                        <li><a href="#stats">Stats</a></li>
+                        <li><a href="#ai-workforce">AI Workforce</a></li> 
+                    </ul>
+                </li>
+                <li class="dropdown megamenu-dropdown">
+                    <a href="#products">Products</a>
+                    <div class="megamenu">
+                        <div class="megamenu-content">
+                            <div class="megamenu-section">
+                                <h3>Driver Management</h3>
+                                <ul>
+                                    <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                    <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                    <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                    <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                </ul>
+                            </div>
+                            <div class="megamenu-section">
+                                <h3>Field Management</h3>
+                                <ul>
+                                    <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                    <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                    <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                    <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="agenda.html">Agenda</a></li>
+                <li><a href="#speakers">Speakers</a></li>
+            </ul>
+
+            <!-- Desktop Register Buttons -->
+            <div class="register-btn hidden md:flex">
+                <a href="login.html" class="btn btn-login">Log in</a>
+                <a href="register.html" class="btn btn-register">Register for FREE</a>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav-menu" id="mobileNavMenu">
+            <div class="mobile-nav-container">
+                <ul class="mobile-nav-links">
+                    <li class="mobile-dropdown">
+                        <a href="index.html" class="mobile-nav-link active">Home</a>
+                        <ul class="mobile-dropdown-menu">
+                            <li><a href="home2.html">Home v2</a></li>
+                            <li><a href="#speakers">Speakers</a></li>
+                            <li><a href="#stats">Stats</a></li>
+                            <li><a href="#ai-workforce">AI Workforce</a></li> 
+                        </ul>
+                    </li>
+                    <li class="mobile-dropdown">
+                        <a href="#products" class="mobile-nav-link" id="mobileProductsLink">Products</a>
+                        <ul class="mobile-dropdown-menu" id="mobileProductsDropdown">
+                            <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                            <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                            <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                            <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                            <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                            <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                            <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                            <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                    <li><a href="agenda.html" class="mobile-nav-link">Agenda</a></li>
+                    <li><a href="#speakers" class="mobile-nav-link">Speakers</a></li>
+                </ul>
+                
+                <!-- Mobile Register Buttons -->
+                <div class="mobile-register-btn">
+                    <a href="login.html" class="btn btn-login w-full mb-3">Log in</a>
+                    <a href="register.html" class="btn btn-register w-full">Register for FREE</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-b from-purple-50 to-white py-20">
+        <div class="container mx-auto px-6 py-16">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Transform Your HR Operations with AI-Powered Workforce Management Software
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Stay at the forefront of HR Technology with our white-label HR management platform. Automate, analyze, and optimize your workforce like never before.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#" class="text-white px-8 py-3 rounded-full font-medium text-center hover:shadow-lg transition duration-300" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%);">
+                            Request Demo
+                        </a>
+                        <a href="#" class="border border-purple-600 text-purple-600 px-8 py-3 rounded-full font-medium text-center hover:bg-purple-50 transition duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1350&q=80" alt="HR Dashboard" class="rounded-lg shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Info Section -->
+    <section class="bg-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="bg-gray-100 rounded-xl p-6 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                    <div class="flex items-center mb-4 md:mb-0">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-users text-blue-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800">HR Department</h3>
+                            <p class="text-gray-600">Since 02/02/2022</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full md:w-auto">
+                        <div class="bg-white p-3 rounded-lg text-center">
+                            <p class="text-gray-500 text-sm">Total Employees</p>
+                            <p class="font-bold text-blue-500">584</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg text-center">
+                            <p class="text-gray-500 text-sm">Active Today</p>
+                            <p class="font-bold text-indigo-500">403</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg text-center">
+                            <p class="text-gray-500 text-sm">On Leave</p>
+                            <p class="font-bold text-pink-500">07</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg text-center">
+                            <p class="text-gray-500 text-sm">New Hires</p>
+                            <p class="font-bold text-amber-500">12</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-gray-800">Your Branding</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-teal-500 mr-2"></i>
+                                <span>Your Logo</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-teal-500 mr-2"></i>
+                                <span>Your Color Scheme</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-teal-500 mr-2"></i>
+                                <span>Custom UI Design</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-teal-500 mr-2"></i>
+                                <span>Custom Add-ons</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-gray-800">Quick Actions</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button class="bg-pink-100 text-pink-500 p-3 rounded-lg flex flex-col items-center">
+                                <i class="fas fa-user-tie text-xl mb-2"></i>
+                                <span class="text-sm">Employee Mgmt</span>
+                            </button>
+                            <button class="bg-indigo-100 text-indigo-500 p-3 rounded-lg flex flex-col items-center">
+                                <i class="fas fa-file-invoice text-xl mb-2"></i>
+                                <span class="text-sm">Payroll</span>
+                            </button>
+                            <button class="bg-blue-100 text-blue-500 p-3 rounded-lg flex flex-col items-center">
+                                <i class="fas fa-chart-line text-xl mb-2"></i>
+                                <span class="text-sm">Analytics</span>
+                            </button>
+                            <button class="bg-amber-100 text-amber-500 p-3 rounded-lg flex flex-col items-center">
+                                <i class="fas fa-calendar-check text-xl mb-2"></i>
+                                <span class="text-sm">Attendance</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-gray-800">Reports</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Performance</span>
+                                <div class="w-1/2 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-blue-500 to-teal-400 h-2.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Engagement</span>
+                                <div class="w-1/2 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-pink-500 to-indigo-400 h-2.5 rounded-full" style="width: 82%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Retention</span>
+                                <div class="w-1/2 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-amber-500 to-pink-400 h-2.5 rounded-full" style="width: 68%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Hiring</span>
+                                <div class="w-1/2 bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-indigo-500 to-blue-400 h-2.5 rounded-full" style="width: 91%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Companies Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-gray-800">Companies Transforming HR with Us</h2>
+            <div class="overflow-hidden">
+                <div class="animate-marquee whitespace-nowrap">
+                    <div class="inline-flex items-center space-x-16 px-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://cdn.simpleicons.org/meta/1877F2" alt="Meta" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://cdn.simpleicons.org/samsung/1428A0" alt="Samsung" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://cdn.simpleicons.org/meta/1877F2" alt="Meta" class="h-12 opacity-70 hover:opacity-100 transition">
+                        <img src="https://cdn.simpleicons.org/samsung/1428A0" alt="Samsung" class="h-12 opacity-70 hover:opacity-100 transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HR Solutions Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">HR Management Solutions</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Complete Design -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Complete White Label Design</h3>
+                    <p class="text-gray-600 mb-6">
+                        Our software wrapped in your branding! Get the most out of our HR solution under your own label.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-blue-500 mr-2"></i>
+                            <span>Custom branding</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-blue-500 mr-2"></i>
+                            <span>White-label mobile apps</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-blue-500 mr-2"></i>
+                            <span>Custom domain</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Scalability -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-expand text-indigo-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Scalability Guaranteed</h3>
+                    <p class="text-gray-600 mb-6">
+                        Growth is the only constant we believe in. Our HR platform is ready for your exponential growth.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-indigo-500 mr-2"></i>
+                            <span>From 10 to 100,000+ employees</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-indigo-500 mr-2"></i>
+                            <span>Global workforce support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-indigo-500 mr-2"></i>
+                            <span>Multi-company hierarchy</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Analytics -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-pie text-pink-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Advanced People Analytics</h3>
+                    <p class="text-gray-600 mb-6">
+                        Data-led insights and on-point analytics driving confident HR decisions for your organization.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-pink-500 mr-2"></i>
+                            <span>Real-time dashboards</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-pink-500 mr-2"></i>
+                            <span>Predictive analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-pink-500 mr-2"></i>
+                            <span>Custom report builder</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Features Section -->
+    <section class="py-20 bg-gradient-to-b from-white to-purple-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">AI HR Management Platform</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Employee Management -->
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-users text-blue-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Employee Management</h3>
+                        <p class="text-gray-600">
+                            Comprehensive employee lifecycle management from onboarding to offboarding. Centralized employee database with all essential information at your fingertips.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Performance Analytics -->
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-chart-line text-pink-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Performance Analytics</h3>
+                        <p class="text-gray-600">
+                            AI-powered performance insights with 360-degree feedback, goal tracking, and competency assessments to drive employee development.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Attendance Tracking -->
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-fingerprint text-indigo-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Attendance Tracking</h3>
+                        <p class="text-gray-600">
+                            Multi-mode attendance tracking including biometric, mobile check-in, geofencing, and facial recognition with real-time monitoring.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Payroll Processing -->
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <div class="bg-amber-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-money-bill-wave text-amber-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Payroll Processing</h3>
+                        <p class="text-gray-600">
+                            Automated payroll processing with tax calculations, deductions, bonuses, and compliance reporting for multiple countries and regions.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Learning Management -->
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <div class="bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-teal-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Learning Management</h3>
+                        <p class="text-gray-600">
+                            Integrated LMS with course creation, skill gap analysis, certification tracking, and personalized learning paths for employees.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Recruitment -->
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-plus text-green-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Recruitment & Onboarding</h3>
+                        <p class="text-gray-600">
+                            End-to-end recruitment workflow with AI-powered candidate screening, interview scheduling, and automated onboarding processes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 text-white" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%);">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16">Transforming HR Globally</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">300,000+</div>
+                    <p class="text-purple-100">Employees Managed</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">5,000+</div>
+                    <p class="text-purple-100">Companies</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">120+</div>
+                    <p class="text-purple-100">Countries</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">24/7</div>
+                    <p class="text-purple-100">Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="border-b border-gray-200 pb-4 mb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-gray-800">
+                        <span>What is HR management software?</span>
+                        <i class="fas fa-plus text-purple-600"></i>
+                    </button>
+                    <div class="faq-answer text-gray-600 mt-2 hidden">
+                        HR management software is a digital solution for managing employee data, payroll, recruitment, and more.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4 mb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-gray-800">
+                        <span>How does AI enhance HR software?</span>
+                        <i class="fas fa-plus text-purple-600"></i>
+                    </button>
+                    <div class="faq-answer text-gray-600 mt-2 hidden">
+                        AI enhances HR software by providing intelligent automation, predictive analytics, and personalized insights.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4 mb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-gray-800">
+                        <span>What size companies is this suitable for?</span>
+                        <i class="fas fa-plus text-purple-600"></i>
+                    </button>
+                    <div class="faq-answer text-gray-600 mt-2 hidden">
+                        This HR management software is suitable for companies of all sizes, from small businesses to large enterprises.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4 mb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-gray-800">
+                        <span>What information can HR software access?</span>
+                        <i class="fas fa-plus text-purple-600"></i>
+                    </button>
+                    <div class="faq-answer text-gray-600 mt-2 hidden">
+                        HR software can access various types of information, including employee data, payroll details, attendance records, and more.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4 mb-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-gray-800">
+                        <span>Can the software be customized for our needs?</span>
+                        <i class="fas fa-plus text-purple-600"></i>
+                    </button>
+                    <div class="faq-answer text-gray-600 mt-2 hidden">
+                        Yes, the software can be customized to meet your specific needs and requirements.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 text-white" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%);">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your HR Operations?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                Get started with our AI-powered HR management platform today.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#" class="bg-white text-purple-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition duration-300">
+                    Request Demo
+                </a>
+                <a href="#" class="border-2 border-white text-white px-8 py-3 rounded-full font-bold hover:bg-white hover:bg-opacity-10 transition duration-300">
+                    Contact Sales
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 text-gray-800 py-12 px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <div class="rounded-lg px-2 py-1 text-white font-bold text-lg" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)">AIHR</div>
+                <span class="ml-2 font-semibold text-gray-800">Human-Centric. AI-Enabled</span>
+            </div>
+            <div class="mb-4 md:mb-0">
+                <div class="font-bold mb-1 text-gray-800">Contact</div>
+                <form class="flex flex-col md:flex-row items-center w-full max-w-xl gap-4">
+                    <input type="email" placeholder="Your Email Address" class="w-full md:flex-1 px-4 py-3 rounded-md bg-white text-gray-800 placeholder-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+                    <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-md btn-primary text-white font-bold tracking-widest transition">Sign Up</button>
+                </form>
+                <a href="mailto:hello@hrleaders.co" class="text-gray-600 hover:text-purple-600">hello@hrleaders.co</a>
+            </div>
+            <div>
+                <div class="font-bold mb-1 text-gray-800">Follow</div>
+                <div class="flex gap-3">
+                    <a href="#" class="text-gray-600 hover:text-red-600"><i class="fab fa-youtube fa-lg"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700"><i class="fab fa-linkedin fa-lg"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-pink-600"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-facebook fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-500 mt-8">
+            HR Leaders is a digital media platform Shaping the Future of Work, for business and for the lasting benefit of society.<br>
+            &copy; 2025 HR Leaders. All Rights Reserved.
+        </div>
+    </footer>
+
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        // Test script to check mobile navigation
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Tracking.html DOM loaded');
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileNavMenu = document.getElementById('mobileNavMenu');
+            console.log('Mobile menu toggle found:', !!mobileMenuToggle);
+            console.log('Mobile nav menu found:', !!mobileNavMenu);
+            
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    console.log('Mobile menu clicked in tracking.html');
+                });
+            }
+        });
+        
+        // Simple mobile navigation test
+        setTimeout(() => {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileNavMenu = document.getElementById('mobileNavMenu');
+            
+            if (mobileMenuToggle && mobileNavMenu) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    console.log('Direct mobile menu toggle clicked');
+                    mobileNavMenu.classList.toggle('active');
+                    mobileMenuToggle.classList.toggle('active');
+                });
+            } else {
+                console.error('Mobile navigation elements not found in tracking.html');
+            }
+        }, 1000);
+    </script>
+    <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const answer = this.nextElementSibling;
+        const icon = this.querySelector('i');
+        answer.classList.toggle('hidden');
+        // Toggle icon
+        if (icon.classList.contains('fa-plus')) {
+          icon.classList.remove('fa-plus');
+          icon.classList.add('fa-minus');
+        } else {
+          icon.classList.remove('fa-minus');
+          icon.classList.add('fa-plus');
+        }
+      });
+    });
+    // Mobile Products Dropdown Toggle
+    document.addEventListener('DOMContentLoaded', () => {
+            const productsLink = document.getElementById('mobileProductsLink');
+            const productsDropdown = document.getElementById('mobileProductsDropdown');
+            if (productsLink && productsDropdown) {
+                productsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    productsDropdown.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackoField Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkbox-custom {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Language Selector -->
+    <div class="absolute top-4 right-4 flex items-center space-x-2">
+        <img src="assets/logos/logo.png" alt="OpenHR" class="h-8">
+        <select class="bg-white border rounded px-2 py-1 text-sm text-gray-700 focus:outline-none">
+            <option>English</option>
+        </select>
+    </div>
+
+    <div class="min-h-screen flex">
+        <!-- Left Side - Globe Illustration -->
+        <div class="hidden lg:flex w-1/2 bg-white items-center justify-center p-12">
+            <div class="relative w-full max-w-lg flex items-center justify-center">
+                <img src="assets/Onlineworld.gif" alt="Online World" class="w-full h-auto max-w-lg object-contain">
+            </div>
+        </div>
+
+        <!-- Right Side - Register Form -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center">
+            <div class="bg-white rounded-3xl shadow-lg p-8 w-full max-w-md mx-4">
+                <h1 class="text-2xl font-bold text-[#1a1a1a] mb-8">OpenHR Register</h1>
+                
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Full Name Field -->
+                        <div class="group">
+                            <label class="block text-gray-600 font-medium mb-2 text-sm">Full Name</label>
+                            <div class="relative">
+                                <input type="text" 
+                                       placeholder="Enter your full name" 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-300 bg-white hover:border-gray-300">
+                            </div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="group">
+                            <label class="block text-gray-600 font-medium mb-2 text-sm">Email Address</label>
+                            <div class="relative">
+                                <input type="email" 
+                                       placeholder="Enter your email address" 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-300 bg-white hover:border-gray-300">
+                            </div>
+                        </div>
+
+                        <!-- Username Field -->
+                        <div class="group">
+                            <label class="block text-gray-600 font-medium mb-2 text-sm">Username</label>
+                            <div class="relative">
+                                <input type="text" 
+                                       placeholder="Choose a username" 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-300 bg-white hover:border-gray-300">
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="group">
+                            <label class="block text-gray-600 font-medium mb-2 text-sm">Password</label>
+                            <div class="relative">
+                                <input type="password" 
+                                       id="password"
+                                       placeholder="Create a password" 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-300 bg-white hover:border-gray-300">
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                    <i class="fas fa-lock text-gray-400 group-focus-within:text-blue-500 transition-colors"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password Field - Full Width -->
+                    <div class="group">
+                        <label class="block text-gray-600 font-medium mb-2 text-sm">Confirm Password</label>
+                        <div class="relative">
+                            <input type="password" 
+                                   id="confirmPassword"
+                                   placeholder="Confirm your password" 
+                                   class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-300 bg-white hover:border-gray-300">
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                <i class="fas fa-shield-alt text-gray-400 group-focus-within:text-blue-500 transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Show Password and Terms -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="showPassword" class="checkbox-custom">
+                            <label for="showPassword" class="text-sm text-gray-600">Show Password</label>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="flex items-start space-x-2">
+                        <input type="checkbox" id="terms" class="checkbox-custom mt-1">
+                        <label for="terms" class="text-sm text-gray-600">
+                            I agree to the <a href="#" class="text-blue-700 font-medium">Terms of Service</a> and 
+                            <a href="#" class="text-blue-700 font-medium">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit" 
+                            class="w-full bg-[#1e2875] text-white py-3 rounded-lg font-medium hover:bg-[#161d5d] transition duration-300">
+                        Create Account
+                    </button>
+
+                    <!-- Login Link -->
+                    <div class="text-center">
+                        <span class="text-gray-600">Already have an account? </span>
+                        <a href="login.html" class="text-blue-700 font-medium">Login here</a>
+                    </div>
+                     <!-- Back to Home Button -->
+                <div class="mt-6 text-center">
+                    <button type="button" 
+                            onclick="window.location.href='index.html'"
+                            class="text-gray-600 hover:text-gray-800 font-medium transition duration-300">
+                        ← Back to Home
+                    </button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show/Hide Password functionality
+        document.getElementById('showPassword').addEventListener('change', function() {
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const type = this.checked ? 'text' : 'password';
+            passwordInput.type = type;
+            confirmPasswordInput.type = type;
+        });
+
+        // Password confirmation validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (password !== confirmPassword) {
+                this.style.borderColor = '#ef4444';
+            } else {
+                this.style.borderColor = '#10b981';
+            }
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (!terms) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            // Here you would typically send the form data to your backend
+            alert('Registration successful! Please check your email for verification.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Management Software - AI HR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-white">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">AI HR</div>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle md:hidden">
+                <button class="hamburger-btn" id="mobileMenuToggle">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-links hidden md:flex">
+                <li class="dropdown">
+                    <a href="index.html" class="active">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="home2.html">Home v2</a></li>
+                        <li><a href="#speakers">Speakers</a></li>
+                        <li><a href="#stats">Stats</a></li>
+                        <li><a href="#ai-workforce">AI Workforce</a></li> 
+                    </ul>
+                </li>
+                <li class="dropdown megamenu-dropdown">
+                    <a href="#products">Products</a>
+                    <div class="megamenu">
+                        <div class="megamenu-content">
+                            <div class="megamenu-section">
+                                <h3>Driver Management</h3>
+                                <ul>
+                                    <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                    <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                    <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                    <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                </ul>
+                            </div>
+                            <div class="megamenu-section">
+                                <h3>Field Management</h3>
+                                <ul>
+                                    <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                    <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                    <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                    <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="agenda.html">Agenda</a></li>
+                <li><a href="#speakers">Speakers</a></li>
+            </ul>
+
+            <!-- Desktop Register Buttons -->
+            <div class="register-btn hidden md:flex">
+                <a href="login.html" class="btn btn-login">Log in</a>
+                <a href="register.html" class="btn btn-register">Register for FREE</a>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav-menu" id="mobileNavMenu">
+            <div class="mobile-nav-container">
+                <ul class="mobile-nav-links">
+                    <li class="mobile-dropdown">
+                        <a href="index.html" class="mobile-nav-link active">Home</a>
+                        <ul class="mobile-dropdown-menu">
+                            <li><a href="home2.html">Home v2</a></li>
+                            <li><a href="#speakers">Speakers</a></li>
+                            <li><a href="#stats">Stats</a></li>
+                            <li><a href="#ai-workforce">AI Workforce</a></li> 
+                        </ul>
+                    </li>
+                    <li class="mobile-dropdown">
+                        <a href="#products" class="mobile-nav-link" id="mobileProductsLink">Products</a>
+                        <ul class="mobile-dropdown-menu" id="mobileProductsDropdown">
+                            <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                            <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                            <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                            <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                            <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                            <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                            <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                            <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                    <li><a href="agenda.html" class="mobile-nav-link">Agenda</a></li>
+                    <li><a href="#speakers" class="mobile-nav-link">Speakers</a></li>
+                </ul>
+                
+                <!-- Mobile Register Buttons -->
+                <div class="mobile-register-btn">
+                    <a href="login.html" class="btn btn-login w-full mb-3">Log in</a>
+                    <a href="register.html" class="btn btn-register w-full">Register for FREE</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- #1 Expense Management Software Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">#1 Expense Management Software</h1>
+                    <p class="text-gray-600 mb-6">Track, Review and Control Financial Leaks</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-purple-500 mr-3"></i> Real-time cost control</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-purple-500 mr-3"></i> 2-way data summary dealer</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-purple-500 mr-3"></i> Quick approval with validation</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-purple-500 mr-3"></i> 2-cycled expense tracking process</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Try TrackoField For Free</a>
+                    <a href="#" class="btn btn-secondary ml-4">Talk to Sales for Enterprise Plan</a>
+                </div>
+                <div class="bg-gray-100 p-8 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold mb-1" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">GET IN TOUCH</h3>
+                    <p class="text-2xl font-bold text-gray-800 mb-6">You Are Just One Step Away</p>
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <input type="text" placeholder="First Name*" class="w-full p-3 border border-gray-300 rounded-md">
+                            <input type="text" placeholder="Last Name*" class="w-full p-3 border border-gray-300 rounded-md">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <input type="text" placeholder="Company name" class="w-full p-3 border border-gray-300 rounded-md">
+                            <input type="tel" placeholder="Phone number*" class="w-full p-3 border border-gray-300 rounded-md">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <input type="email" placeholder="Email*" class="w-full p-3 border border-gray-300 rounded-md">
+                            <input type="text" placeholder="No. of employees*" class="w-full p-3 border border-gray-300 rounded-md">
+                        </div>
+                        <textarea placeholder="Message" rows="4" class="w-full p-3 border border-gray-300 rounded-md mb-4"></textarea>
+                        <button type="submit" class="w-full bg-black text-white py-3 rounded-md font-bold">START</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Expense Management Software -->
+    <section class="bg-white py-20">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Best Expense Management Software</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-12">We provide end-to-end real-time field employee expense tracking, recording, and controlling in a way that helps to block financial leakage for the company.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl text-orange-500 mb-4"><i class="fas fa-coins"></i></div>
+                    <h3 class="font-semibold text-gray-700">Request Reimbursement Online</h3>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl text-cyan-500 mb-4"><i class="fas fa-camera"></i></div>
+                    <h3 class="font-semibold text-gray-700">Attach Bill as Evidence</h3>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl text-green-500 mb-4"><i class="fas fa-sitemap"></i></div>
+                    <h3 class="font-semibold text-gray-700">Enable Multi-level Approval</h3>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl text-yellow-500 mb-4"><i class="fas fa-dollar-sign"></i></div>
+                    <h3 class="font-semibold text-gray-700">Link Expenses to Payroll</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature-packed Expense Tracking Software -->
+    <section class="py-20">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Feature-packed Expense Tracking Software</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto mb-12">We have come up with a full-fledged expense tracking software that helps you to track your employee expenses on a real-time basis and allows you to create an expense report through our expense management solution.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                <div class="text-left p-4">
+                    <h3 class="text-xl font-bold mb-2">Expense Evidence Upload</h3>
+                    <p>To ask for the reimbursement amount, the employee needs to upload the expense bills as evidence. This helps a manager to verify the reason for the expense.</p>
+                </div>
+                <img src="https://placehold.co/500x300/EFEFEF/777?text=Expense+Evidence+UI" alt="Expense Evidence" class="rounded-lg shadow-md">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                <img src="https://placehold.co/500x300/E8F5E9/777?text=Hierarchy+Approval+UI" alt="Hierarchy Approval" class="rounded-lg shadow-md">
+                <div class="text-left p-4">
+                    <h3 class="text-xl font-bold mb-2">Hierarchy Approval</h3>
+                    <p>Employees can ask for expense reimbursement from their managers. Also, they can check the status of their reimbursement on a real-time basis. It makes the reimbursement process faster and transparent.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                <div class="text-left p-4">
+                    <h3 class="text-xl font-bold mb-2">Payroll Management</h3>
+                    <p>Our payroll management software helps you to manage your employee payrolls. It is integrated with our expense management tool that makes it easy for the HR department to manage expenses.</p>
+                </div>
+                <img src="https://placehold.co/500x300/FFF3E0/777?text=Payroll+Management+UI" alt="Payroll Management" class="rounded-lg shadow-md">
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                <img src="https://placehold.co/500x300/FCE4EC/777?text=Status+Check+UI" alt="Status Check" class="rounded-lg shadow-md">
+                <div class="text-left p-4">
+                    <h3 class="text-xl font-bold mb-2">Status Check with Reminders</h3>
+                    <p>Managers can check the status of expense reimbursement requests from their team. Also, they can set reminders for pending approvals which helps them to not miss any request.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Employee Expense Management System -->
+    <section class="py-12 text-white" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%);">
+        <div class="container mx-auto px-4 text-center">
+            <div class="bg-white text-gray-800 rounded-lg shadow-xl p-8 max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold mb-4">Employee Expense Management System</h2>
+                 <a href="#" class="inline-block bg-purple-100 text-purple-700 text-sm font-semibold px-4 py-2 rounded-full mb-8">Automated by AI and TrackoField</a>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <p class="text-4xl font-bold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">30+</p>
+                        <p class="text-gray-600">Countries meeting curators</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-bold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">30+</p>
+                        <p class="text-gray-600">Unique expense management features</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-bold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">80%</p>
+                        <p class="text-gray-600">Data entries in expense complied</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-bold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">3x</p>
+                        <p class="text-gray-600">Faster reimbursement processing</p>
+                    </div>
+                </div>
+                <hr class="my-8 border-gray-200">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                     <p class="text-xl font-semibold mb-4 md:mb-0">Ready to win experiences?</p>
+                    <a href="#" class="flex items-center font-bold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Let's Connect <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Automated Expense Management Software -->
+    <section class="py-20">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-2">Automated Expense Management Software</h2>
+            <p class="text-gray-500 mb-12">View Features in Detail</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-green-500"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <div>
+                            <h3 class="font-bold mb-2">LIMIT EXPENDITURE</h3>
+                            <p class="text-gray-600">Our expense management software helps you to set a limit on employee expenditure. It helps you save your extra business expenses.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-blue-500"><i class="fas fa-robot"></i></div>
+                        <div>
+                            <h3 class="font-bold mb-2">SCAN INVOICES/RECEIPTS</h3>
+                            <p class="text-gray-600">Employees can scan their invoices and receipts with our OCR technology. It makes the reimbursement process faster and easier.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-orange-500"><i class="fas fa-book"></i></div>
+                        <div>
+                            <h3 class="font-bold mb-2">CREATE EXPENSE CATEGORIES</h3>
+                            <p class="text-gray-600">You can create multiple expense categories and can assign them to your employees. Also, you can set a limit on each category.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 4 -->
+                <div class="bg-gray-50 p-6 rounded-lg text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-yellow-500"><i class="fas fa-comments-dollar"></i></div>
+                        <div>
+                            <h3 class="font-bold mb-2">PETTY CASHES</h3>
+                            <p class="text-gray-600">Our expense software helps you to manage petty cashes for your employees. You can create a petty cash account for your employees.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 5 -->
+                <div class="bg-gray-50 p-6 rounded-lg text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-purple-500"><i class="fas fa-exchange-alt"></i></div>
+                        <div>
+                            <h3 class="font-bold mb-2">VENDOR MANAGEMENT</h3>
+                            <p class="text-gray-600">Our expense management system helps you manage your vendors and their expenses. You can add vendors, their details, and track their expenses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Employee Mileage Tracking Simplified -->
+    <section class="py-20 bg-indigo-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4">Employee Mileage Tracking Simplified</h2>
+                    <p class="mb-6">Our mileage expense tracking software allows employees to drop their reimbursement requests by keeping a log of their travel.</p>
+                     <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-yellow-400 mr-3"></i> Reimbursement based on distance</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-yellow-400 mr-3"></i> Instant Expense Calculation</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-yellow-400 mr-3"></i> Playback Route Traveled</li>
+                    </ul>
+                    <a href="#" class="bg-yellow-400 text-indigo-900 font-bold py-3 px-6 rounded-md">Try For Free</a>
+                </div>
+                <div>
+                    <img src="https://placehold.co/600x400" alt="Mileage Tracking Map" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expense Tracking Software Why with TrackoField? -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Expense Tracking Software Why with TrackoField?</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto mb-12">Don't just take it from us, see what our customers have to say about our expense tracking software and how it is helping them to grow their business.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="border border-orange-300 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-2">Intuitive Interface</h3>
+                    <p class="text-gray-600">User-friendly design for both employees and managers. Simplify expense reporting and approval processes for everyone.</p>
+                </div>
+                <div class="border border-blue-300 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-2">Automated Validation</h3>
+                    <p class="text-gray-600">Automatic approvals within set policies, and custom alerts for out-of-policy expenses help to reduce manual processes.</p>
+                </div>
+                <div class="border border-green-300 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-2">Granular Integrations</h3>
+                    <p class="text-gray-600">Connect with all of your accounting and finance systems. Get a complete picture of your travel expense data in one place.</p>
+                </div>
+                <div class="border border-yellow-300 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-2">General Validation</h3>
+                    <p class="text-gray-600">Set general rules for expense validation across the organization to maintain consistency and compliance.</p>
+                </div>
+                <div class="border border-teal-300 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-2">Manager Tracking</h3>
+                    <p class="text-gray-600">Managers can track their team's expenses in real-time and get notified for any policy violations.</p>
+                </div>
+                <div class="border border-pink-300 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-2">Custom Categories</h3>
+                    <p class="text-gray-600">Create custom expense categories tailored to your business needs for better tracking and reporting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simplify Claiming -->
+    <section class="py-20 bg-indigo-900 text-white">
+        <div class="container mx-auto">
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                 <div class="text-left">
+                    <h2 class="text-4xl font-bold mb-4">Simplify Claiming with Effortless Categorisation</h2>
+                    <p>We make using the expense process easier and a better experience for your employees to categorize expenses with just one click.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-blue-500 p-4 rounded-lg text-center">
+                        <i class="fas fa-plane text-3xl mb-2"></i>
+                        <h4 class="font-bold">Travel</h4>
+                        <p class="text-sm">Submit all the bills of airfare and other</p>
+                    </div>
+                     <div class="bg-yellow-500 p-4 rounded-lg text-center">
+                        <i class="fas fa-utensils text-3xl mb-2"></i>
+                        <h4 class="font-bold">Food</h4>
+                        <p class="text-sm">Reimburse food bills of your employees</p>
+                    </div>
+                     <div class="bg-pink-500 p-4 rounded-lg text-center">
+                        <i class="fas fa-home text-3xl mb-2"></i>
+                        <h4 class="font-bold">Stays</h4>
+                        <p class="text-sm">Claim for hotel and other stays</p>
+                    </div>
+                     <div class="bg-red-500 p-4 rounded-lg text-center">
+                        <i class="fas fa-ellipsis-h text-3xl mb-2"></i>
+                        <h4 class="font-bold">Others</h4>
+                        <p class="text-sm">Reimburse every type of expense claim</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Pair Automated Expense Management -->
+    <section class="py-20">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-2">Pair Automated Expense Management System with...</h2>
+            <p class="text-gray-500 mb-2">Our Other Offerings</p>
+            <p class="text-gray-600 max-w-3xl mx-auto mb-12">TrackoField, a leading SaaS-based company in India, has helped many businesses to grow their revenue. With our field employee management dashboard, your field employee management has become an easy task.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-6 rounded-lg text-left shadow-md">
+                    <div class="text-3xl text-green-500 mb-4"><i class="fas fa-users"></i></div>
+                    <h3 class="font-bold mb-2">Attendance Management System</h3>
+                    <p class="text-gray-600 mb-4">It helps you to mark the attendance of your employees from anywhere and anytime.</p>
+                    <a href="#" class="font-bold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Explore More</a>
+                </div>
+                <div class="p-6 rounded-lg text-left shadow-md">
+                    <div class="text-3xl text-orange-500 mb-4"><i class="fas fa-calculator"></i></div>
+                    <h3 class="font-bold mb-2">Sales Force Automation Software</h3>
+                    <p class="text-gray-600 mb-4">It helps you to manage your sales team and their activities. It helps to increase the productivity of your sales team.</p>
+                    <a href="#" class="font-bold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Explore More</a>
+                </div>
+                <div class="p-6 rounded-lg text-left shadow-md">
+                    <div class="text-3xl text-purple-500 mb-4"><i class="fas fa-people-carry"></i></div>
+                    <h3 class="font-bold mb-2">Field Service Management Software</h3>
+                    <p class="text-gray-600 mb-4">A complete solution for your field service team. It helps you to manage your field service team and their activities.</p>
+                    <a href="#" class="font-bold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Explore More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrate with Any Third-Party Software -->
+    <section class="py-20 text-white" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%);">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <img src="https://placehold.co/400x400/7E57C2/FFFFFF?text=Happy+Employee" alt="Happy Employee" class="rounded-full inline-block">
+                </div>
+                 <div class="text-left">
+                    <h2 class="text-4xl font-bold mb-4">Integrate with Any Third-Party Software</h2>
+                    <p class="mb-6">Our expense software is flexible to integrate with any third-party accounting software. It helps to reduce your manual work and helps you to focus on your business.</p>
+                    <a href="#" class="bg-yellow-400 text-indigo-900 font-bold py-3 px-6 rounded-md">Start Now <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Footer from index.html -->
+    <footer class="bg-gray-100 text-gray-800 py-12 px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <div class="rounded-lg px-2 py-1 text-white font-bold text-lg" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)">AIHR</div>
+                <span class="ml-2 font-semibold text-gray-800">Human-Centric. AI-Enabled</span>
+            </div>
+            <div class="mb-4 md:mb-0">
+                <div class="font-bold mb-1 text-gray-800">Contact</div>
+                <form class="flex flex-col md:flex-row items-center w-full max-w-xl gap-4">
+                    <input type="email" placeholder="Your Email Address" class="w-full md:flex-1 px-4 py-3 rounded-md bg-white text-gray-800 placeholder-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+                    <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-md btn-primary text-white font-bold tracking-widest transition">Sign Up</button>
+                </form>
+                <a href="mailto:hello@hrleaders.co" class="text-gray-600" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">hello@hrleaders.co</a>
+            </div>
+            <div>
+                <div class="font-bold mb-1 text-gray-800">Follow</div>
+                <div class="flex gap-3">
+                    <a href="#" class="text-gray-600 hover:text-red-600"><i class="fab fa-youtube fa-lg"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700"><i class="fab fa-linkedin fa-lg"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-pink-600"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-facebook fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-500 mt-8">
+            HR Leaders is a digital media platform Shaping the Future of Work, for business and for the lasting benefit of society.<br>
+            &copy; 2025 HR Leaders. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Test script to check mobile navigation
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Expense.html DOM loaded');
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileNavMenu = document.getElementById('mobileNavMenu');
+            console.log('Mobile menu toggle found:', !!mobileMenuToggle);
+            console.log('Mobile nav menu found:', !!mobileNavMenu);
+            
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    console.log('Mobile menu clicked in expense.html');
+                });
+            }
+        });
+        
+        // Simple mobile navigation test
+        setTimeout(() => {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileNavMenu = document.getElementById('mobileNavMenu');
+            
+            if (mobileMenuToggle && mobileNavMenu) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    console.log('Direct mobile menu toggle clicked');
+                    mobileNavMenu.classList.toggle('active');
+                    mobileMenuToggle.classList.toggle('active');
+                });
+            } else {
+                console.error('Mobile navigation elements not found in expense.html');
+            }
+        }, 1000);
+
+        // Mobile Products Dropdown Toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const productsLink = document.getElementById('mobileProductsLink');
+            const productsDropdown = document.getElementById('mobileProductsDropdown');
+            if (productsLink && productsDropdown) {
+                productsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    productsDropdown.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

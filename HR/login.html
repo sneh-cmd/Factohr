@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackoField Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .checkbox-custom {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Language Selector -->
+    <div class="absolute top-4 right-4 flex items-center space-x-2">
+        <img src="assets/logos/logo.png" alt="OpenHR" class="h-8">
+        <select class="bg-white border rounded px-2 py-1 text-sm text-gray-700 focus:outline-none">
+            <option>English</option>
+        </select>
+    </div>
+
+    <div class="min-h-screen flex">
+        <!-- Left Side - Globe Illustration -->
+        <div class="hidden lg:flex w-1/2 bg-white items-center justify-center p-12">
+            <div class="relative w-full max-w-lg flex items-center justify-center">
+                <img src="assets/Onlineworld.gif" alt="Online World" class="w-full h-auto max-w-lg object-contain">
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center">
+            <div class="bg-white rounded-3xl shadow-lg p-8 w-full max-w-md mx-4">
+                <h1 class="text-2xl font-bold text-[#1a1a1a] mb-8">OpenHR Login</h1>
+                
+                <form class="space-y-6">
+                    <!-- Username Field -->
+                    <div class="space-y-2">
+                        <label class="block text-gray-400">Username</label>
+                        <input type="text" 
+                               placeholder="Username" 
+                               class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-300">
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="space-y-2">
+                        <label class="block text-gray-400">Password</label>
+                        <input type="password" 
+                               id="password"
+                               placeholder="Password" 
+                               class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-300">
+                    </div>
+
+                    <!-- Show Password and Forgot Password -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="showPassword" class="checkbox-custom">
+                            <label for="showPassword" class="text-sm text-gray-600">Show Password</label>
+                        </div>
+                        <a href="#" class="text-sm text-blue-700 font-medium">Forgot Password</a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" 
+                            class="w-full bg-[#1e2875] text-white py-3 rounded-lg font-medium hover:bg-[#161d5d] transition duration-300">
+                        Login
+                    </button>
+
+                    <!-- Sign Up Button -->
+                    <button type="button" 
+                            onclick="window.location.href='register.html'"
+                            class="w-full bg-[#d4af37] text-white py-3 rounded-lg font-medium hover:bg-[#bf9c20] transition duration-300">
+                        Sign Up
+                    </button>
+                </form>
+
+                <!-- Back to Home Button -->
+                <div class="mt-6 text-center">
+                    <button type="button" 
+                            onclick="window.location.href='index.html'"
+                            class="text-gray-600 hover:text-gray-800 font-medium transition duration-300">
+                        ← Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('showPassword').addEventListener('change', function() {
+            const passwordInput = document.getElementById('password');
+            passwordInput.type = this.checked ? 'text' : 'password';
+        });
+    </script>
+</body>
+</html>

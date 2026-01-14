@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave & Attendance Management - AI HR Summit 2025</title>
+     <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Barba.js for page transitions -->
+    <script src="https://unpkg.com/@barba/core"></script>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Add Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Add AOS CSS CDN for scroll animations -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+<body data-barba="wrapper">
+    <div class="loader">
+        <div class="loader-inner"></div>
+    </div>
+    
+    <main data-barba="container" data-barba-namespace="leave-management">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="nav-logo">AI HR</div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle md:hidden">
+                    <button class="hamburger-btn" id="mobileMenuToggle">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-links hidden md:flex">
+                    <li class="dropdown">
+                        <a href="index.html" class="active">Home</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="home2.html">Home v2</a></li>
+                            <li><a href="#speakers">Speakers</a></li>
+                            <li><a href="#stats">Stats</a></li>
+                            <li><a href="#ai-workforce">AI Workforce</a></li> 
+                        </ul>
+                    </li>
+                    <li class="dropdown megamenu-dropdown">
+                        <a href="#products">Products</a>
+                        <div class="megamenu">
+                            <div class="megamenu-content">
+                                <div class="megamenu-section">
+                                    <h3>Driver Management</h3>
+                                    <ul>
+                                        <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                        <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                        <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                        <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                    </ul>
+                                </div>
+                                <div class="megamenu-section">
+                                    <h3>Field Management</h3>
+                                    <ul>
+                                        <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                        <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                        <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                        <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="#speakers">Speakers</a></li>
+                </ul>
+
+                <!-- Desktop Register Buttons -->
+                <div class="register-btn hidden md:flex">
+                    <a href="login.html" class="btn btn-login">Log in</a>
+                    <a href="register.html" class="btn btn-register">Register for FREE</a>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <div class="mobile-nav-container">
+                    <ul class="mobile-nav-links">
+                        <li class="mobile-dropdown">
+                            <a href="index.html" class="mobile-nav-link active">Home</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="home2.html">Home v2</a></li>
+                                <li><a href="#speakers">Speakers</a></li>
+                                <li><a href="#stats">Stats</a></li>
+                                <li><a href="#ai-workforce">AI Workforce</a></li> 
+                            </ul>
+                        </li>
+                        <li class="mobile-dropdown">
+                            <a href="#products" class="mobile-nav-link">Products</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                        <li><a href="agenda.html" class="mobile-nav-link">Agenda</a></li>
+                        <li><a href="#speakers" class="mobile-nav-link">Speakers</a></li>
+                    </ul>
+                    
+                    <!-- Mobile Register Buttons -->
+                    <div class="mobile-register-btn">
+                        <a href="login.html" class="btn btn-login w-full mb-3">Log in</a>
+                        <a href="register.html" class="btn btn-register w-full">Register for FREE</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-leave-mgt py-20 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-left" data-aos="fade-right">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">#1 Leave and Attendance Management Software</h1>
+                        <p class="text-gray-600 mb-8 text-lg">The #1 leave and attendance management software to track your employee time, attendance, and leave for your company's growth.</p>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="btn btn-primary">Start Using For Free</a>
+                            <a href="#" class="font-semibold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">View all our features</a>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-4">No Credit Card Required. Join over 100,000+ companies who have simplified their HR process.</p>
+                    </div>
+                    <div data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1554774853-719586f82d77?q=80&w=2070&auto=format&fit=crop" alt="Leave and Attendance Management Software" class="rounded-lg shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-2">Attendance Management Software for Field Employees</h2>
+                <p class="font-semibold mb-4" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Now Made Simple</p>
+                <p class="text-gray-600 mb-12 max-w-3xl mx-auto">Designed for giving the best experience, TrackoField is here to help you manage your employees, and also allows them to work with an advanced but simple application.</p>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-map-marker-alt text-4xl text-orange-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Geo-Coded Attendance Marking</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-calendar-alt text-4xl text-cyan-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Flexible Leave Management Module</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-file-invoice-dollar text-4xl text-green-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Payroll Processing As Per Leave Policy</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-chart-pie text-4xl text-yellow-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Insightful and Analytic Dashboards</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remote Attendance Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Online Attendance Management System</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <p class="font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Smart Solution, Work Perfect</p>
+                        <h3 class="text-2xl md:text-3xl font-bold mt-2 mb-4">Remote Attendance Marking</h3>
+                        <p class="text-gray-600 mb-6">It helps you to manage attendance of all your field employees, they can mark their attendance from their own mobile phones from the assigned location, no need to visit office.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Geo-fenced attendance marking</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>An alert system for reaching the destination</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Manual location to avoid proxy attendance</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" alt="Remote Attendance Marking" class="rounded-lg shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manage Employee Leaves Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Manage Employee Leaves" class="rounded-lg shadow-xl">
+                    </div>
+                    <div data-aos="fade-left">
+                        <p class="font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Leave Management</p>
+                        <h3 class="text-2xl md:text-3xl font-bold mt-2 mb-4">Manage Employee Leaves</h3>
+                        <p class="text-gray-600 mb-6">It helps you to manage your employee's leave applications. Employees can apply for leave through their mobile app. The manager can approve or disapprove the leave request from the mobile app or the web dashboard.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Online/offline leave approval</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Define custom leave types</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Get consolidated leave reports</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data and Dashboard Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <!-- Analytical Dashboard -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg" data-aos="fade-up">
+                        <p class="font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Online Reporting</p>
+                        <h3 class="text-2xl font-bold mt-2 mb-4">Analytical Dashboard</h3>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Analytical Dashboard" class="rounded-lg shadow-md my-6">
+                        <p class="text-gray-600 mb-6">It provides you a detailed report of your employees' attendance with graphical representation which helps you in payroll processing. Also, you can see how many of your employees are present, absent, or on leave.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>User-definable attendance-in</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Auto-generates comprehensive e-reports</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Individual Attendance Data -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                        <p class="font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Track & Report</p>
+                        <h3 class="text-2xl font-bold mt-2 mb-4">Individual Attendance Data</h3>
+                         <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Individual Attendance Data" class="rounded-lg shadow-md my-6">
+                        <p class="text-gray-600 mb-6">It helps you in getting the total attendance details of any particular employee for any given period of time. It helps in giving a clear picture of an employee's regularity and punctuality at the time of their appraisal.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Data available on a single screen</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Auto-mails the daily reports</span>
+                            </li>
+                             <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>GPS location is captured on map</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-white p-12 rounded-xl shadow-2xl text-center" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%);">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-10">Our Efficient Attendance Tracking System</h2>
+                    <div class="grid md:grid-cols-4 gap-8">
+                        <div data-aos="zoom-in">
+                            <p class="text-4xl font-bold">30+</p>
+                            <p>Countries Trusting Our Services</p>
+                        </div>
+                        <div data-aos="zoom-in" data-aos-delay="100">
+                            <p class="text-4xl font-bold">20+</p>
+                            <p>Unique Attendance Management Features</p>
+                        </div>
+                        <div data-aos="zoom-in" data-aos-delay="200">
+                            <p class="text-4xl font-bold">80%</p>
+                            <p>Less Error In Attendance & Payroll</p>
+                        </div>
+                        <div data-aos="zoom-in" data-aos-delay="300">
+                            <p class="text-4xl font-bold">5x</p>
+                            <p>Faster payroll processing</p>
+                        </div>
+                    </div>
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold mb-4">Ready to win experiences?</h3>
+                        <a href="#" class="btn bg-white text-purple-600 hover:bg-gray-100">Try For Free <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payroll and Leave Management Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                    <!-- Simplify Payroll Management -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 text-white p-8 rounded-lg shadow-lg flex flex-col justify-between" data-aos="fade-right">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-4">Simplify Payroll Management</h3>
+                            <p class="mb-6">Enjoy accurate compensation delivered automated in any instance. A plug-n-play payroll system for tracking with our payroll management software.</p>
+                            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2070&auto=format&fit=crop" alt="Payroll Management" class="rounded-lg my-6">
+                        </div>
+                        <a href="#" class="btn btn-primary mt-6 self-start">Learn more</a>
+                    </div>
+
+                    <!-- Effortless & Efficient Leave Management -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col justify-between" data-aos="fade-left">
+                         <div>
+                            <h3 class="text-3xl font-bold mb-4">Effortless & Efficient Leave Management</h3>
+                            <p class="text-gray-600 mb-6">Our best-in-class systems give you a better way to record, track, manage, and analyze your time and attendance data. Our system helps to manage employees' leave & holiday data in a simple and effective manner and reduces manual effort.</p>
+                             <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" alt="Leave Management" class="rounded-lg my-6">
+                        </div>
+                        <div>
+                            <a href="#" class="btn btn-secondary mr-4">Request Demo</a>
+                            <a href="#" class="btn btn-primary">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get Attendance Management Solutions With TrackoField</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl mx-auto">Pick any of these solutions or ask us for a custom-built solution for your business. Let's get to work together!</p>
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-orange-400" data-aos="fade-up">
+                        <i class="fas fa-fingerprint text-3xl text-orange-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Biometric Machine Integration</h3>
+                        <p class="text-gray-600 text-sm">Our software can be easily integrated with any biometric machine to sync the attendance data for payroll processing. Also, for other official purposes.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-cyan-400" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-cogs text-3xl text-cyan-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Automate Process</h3>
+                        <p class="text-gray-600 text-sm">Say goodbye to the hectic task of calculating leaves and attendance of every employee. Integrate our automated software in your system.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-green-400" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-bell text-3xl text-green-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Alert Control</h3>
+                        <p class="text-gray-600 text-sm">Our software has a feature of sending alerts to the admin if any employee is trying to cheat the system. Like, using fake GPS.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-yellow-400" data-aos="fade-up">
+                        <i class="fas fa-clock text-3xl text-yellow-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Shift Management</h3>
+                        <p class="text-gray-600 text-sm">Our shift management module makes it easy for the HR manager to create and manage multiple shifts for the employees in the organization.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-teal-400" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-id-card text-3xl text-teal-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Visitor Compliance</h3>
+                        <p class="text-gray-600 text-sm">Manage every visitor in your office premises by keeping a record of their entry and exit time.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-red-400" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-mobile-alt text-3xl text-red-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Data on Mobile Device</h3>
+                        <p class="text-gray-600 text-sm">Now you can access all the data related to your employee attendance on your mobile device.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Offerings Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Pair Leave and Attendance Management System with Our Other Smart Offerings</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl mx-auto">You can either go with a stand-alone software or club it with any other offerings and make it a complete solution for your business.</p>
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up">
+                        <i class="fas fa-database text-3xl mb-4" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h3 class="font-bold text-lg mb-2">Data Management of Field</h3>
+                        <p class="text-gray-600 text-sm mb-4">Get access to your field employee's information remotely. Make data-driven decisions and manage everything remotely.</p>
+                        <a href="#" class="font-semibold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Explore more <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-route text-3xl mb-4" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h3 class="font-bold text-lg mb-2">Route and Conveyance of Field</h3>
+                        <p class="text-gray-600 text-sm mb-4">Leave and conveyance claims can be managed easily. Make sure there are no fake claims and manage them remotely.</p>
+                        <a href="#" class="font-semibold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Explore more <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-tasks text-3xl mb-4" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h3 class="font-bold text-lg mb-2">Task Management of Field</h3>
+                        <p class="text-gray-600 text-sm mb-4">Create & assign tasks to the employees. Also, track the progress on a real-time basis and make sure all the tasks are completed on time.</p>
+                        <a href="#" class="font-semibold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Explore more <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up">
+                        <i class="fas fa-money-check-alt text-3xl mb-4" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h3 class="font-bold text-lg mb-2">Payroll Management</h3>
+                        <p class="text-gray-600 text-sm mb-4">Calculate the monthly salaries of the employees accurately. Say goodbye to manual calculation and paperwork.</p>
+                        <a href="#" class="font-semibold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Explore more <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-street-view text-3xl mb-4" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h3 class="font-bold text-lg mb-2">Employee GPS Tracking</h3>
+                        <p class="text-gray-600 text-sm mb-4">Pro-actively track the current location of your on-field employees. Make sure they don't deviate from the pre-planned route.</p>
+                        <a href="#" class="font-semibold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Explore more <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-map-marked-alt text-3xl mb-4" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h3 class="font-bold text-lg mb-2">Geo-fence Attendance Sales</h3>
+                        <p class="text-gray-600 text-sm mb-4">Let the sales team mark their attendance from the client's location. Now you can track whether the sales team is visiting the clients or not.</p>
+                        <a href="#" class="font-semibold hover:underline" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Explore more <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integrations Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Integrate TrackoField with 200+ Apps</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl mx-auto">Join TrackoField's leave and attendance management system with other business tools for a seamless and error-free business functioning. Let us help you to automate your process and save your premium time and energy.</p>
+                <div class="relative max-w-2xl mx-auto">
+                    <div class="absolute inset-0.5 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full blur-lg opacity-75"></div>
+                    <div class="relative bg-white rounded-full p-8 shadow-xl">
+                        <div class="flex justify-center items-center">
+                             <div class="font-bold text-xl" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">TrackoField</div>
+                        </div>
+                    </div>
+
+                    <div class="absolute top-0 left-1/4 transform -translate-y-1/2 -translate-x-1/2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/SAP_2011_logo.svg/120px-SAP_2011_logo.svg.png" alt="SAP" class="h-12 bg-white p-2 rounded-full shadow-md">
+                    </div>
+                     <div class="absolute top-1/4 right-0 transform -translate-y-1/2 translate-x-1/2">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBLlFEtwg5TN0kHmJ299cqrBfK4hbNd3Dhkw&s" alt="Razorpay" class="h-12 bg-white p-2 rounded-full shadow-md">
+                    </div>
+                     <div class="absolute top-0 right-1/4 transform -translate-y-1/2 translate-x-1/2">
+                        <img src="https://www.gstatic.com/images/branding/product/2x/apps_script_64dp.png" alt="Tally" class="h-12 bg-white p-2 rounded-full shadow-md">
+                    </div>
+                     <div class="absolute bottom-0 right-1/4 transform translate-y-1/2 translate-x-1/2">
+                        <img src="https://cdn.worldvectorlogo.com/logos/zoho.svg" alt="Zoho" class="h-12 bg-white p-2 rounded-full shadow-md">
+                    </div>
+                     <div class="absolute bottom-0 left-1/4 transform translate-y-1/2 -translate-x-1/2">
+                        <img src="https://cdn.worldvectorlogo.com/logos/hubspot-1.svg" alt="HubSpot" class="h-12 bg-white p-2 rounded-full shadow-md">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-20 bg-gradient-to-br from-gray-800 to-gray-900 text-white">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Choose TrackoField's Attendance Management Software!</h2>
+                <p class="mb-12 max-w-2xl mx-auto">Only one of its kind to experience...</p>
+                <div class="grid md:grid-cols-5 gap-8 relative">
+                    <!-- The connecting line -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-purple-400 transform -translate-y-1/2"></div>
+
+                    <div class="relative z-10" data-aos="fade-up">
+                        <div class="bg-purple-500 rounded-full w-8 h-8 mx-auto mb-2 border-4 border-gray-800"></div>
+                        <p>Minimal subscription fee. No added costs.</p>
+                    </div>
+                     <div class="relative z-10" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bg-purple-500 rounded-full w-8 h-8 mx-auto mb-2 border-4 border-gray-800"></div>
+                        <p>Fast and smooth deployment process</p>
+                    </div>
+                     <div class="relative z-10" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-purple-500 rounded-full w-8 h-8 mx-auto mb-2 border-4 border-gray-800"></div>
+                        <p>On-demand solution for any custom use case</p>
+                    </div>
+                     <div class="relative z-10" data-aos="fade-up" data-aos-delay="300">
+                        <div class="bg-purple-500 rounded-full w-8 h-8 mx-auto mb-2 border-4 border-gray-800"></div>
+                        <p>Our platform has the capability of 100s of team</p>
+                    </div>
+                     <div class="relative z-10" data-aos="fade-up" data-aos-delay="400">
+                        <div class="bg-purple-500 rounded-full w-8 h-8 mx-auto mb-2 border-4 border-gray-800"></div>
+                        <p>Round the clock technical support 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Frequently Asked Questions.</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl mx-auto">If you have some other questions, please get in touch with our team who would be happy to answer you!</p>
+                <div class="max-w-3xl mx-auto text-left space-y-4">
+                    <div class="faq-item bg-white p-6 rounded-lg shadow-lg">
+                        <div class="faq-question cursor-pointer flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">What is location attendance?</h3>
+                            <i class="fas fa-plus text-purple-600"></i>
+                        </div>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-600">Location attendance is a feature that allows employees to mark their attendance from a specific geo-location using their mobile devices.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white p-6 rounded-lg shadow-lg">
+                        <div class="faq-question cursor-pointer flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">What is the use of leave software?</h3>
+                            <i class="fas fa-plus text-purple-600"></i>
+                        </div>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-600">Leave management software helps in automating the process of leave requests, approvals, and tracking, which saves time and reduces manual errors.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white p-6 rounded-lg shadow-lg">
+                        <div class="faq-question cursor-pointer flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">What is the best software for attendance?</h3>
+                            <i class="fas fa-plus text-purple-600"></i>
+                        </div>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-600">The best attendance software is one that is easy to use, scalable, has features like geo-fencing, mobile access, and integrates with your payroll system.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white p-6 rounded-lg shadow-lg">
+                        <div class="faq-question cursor-pointer flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">How do I track my attendance?</h3>
+                            <i class="fas fa-plus text-purple-600"></i>
+                        </div>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-600">With our software, you can track your attendance through a mobile app. You can view your attendance records, apply for leaves, and get notifications.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item bg-white p-6 rounded-lg shadow-lg">
+                        <div class="faq-question cursor-pointer flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">How to choose the best attendance management software?</h3>
+                            <i class="fas fa-plus text-purple-600"></i>
+                        </div>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-600">Consider factors like your company size, specific needs (e.g., field staff tracking), integration capabilities, user-friendliness, and customer support.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item bg-white p-6 rounded-lg shadow-lg">
+                        <div class="faq-question cursor-pointer flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">What are the features of attendance management software?</h3>
+                            <i class="fas fa-plus text-purple-600"></i>
+                        </div>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-600">Key features include real-time tracking, leave management, reporting and analytics, mobile access, integration with biometric and payroll systems, and shift management.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-100 text-gray-800 py-12 px-8" data-aos="fade-up" data-aos-duration="3000">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <div class="rounded-lg px-2 py-1 text-white font-bold text-lg" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)">AIHR</div>
+                    <span class="ml-2 font-semibold text-gray-800">Human-Centric. AI-Enabled</span>
+                </div>
+                <div class="mb-4 md:mb-0">
+                    <div class="font-bold mb-1 text-gray-800">Contact</div>
+                    <form class="flex flex-col md:flex-row items-center w-full max-w-xl gap-4">
+                        <input type="email" placeholder="Your Email Address" class="w-full md:flex-1 px-4 py-3 rounded-md bg-white text-gray-800 placeholder-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+                        <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-md btn-primary text-white font-bold tracking-widest transition">Sign Up</button>
+                    </form>
+                    <a href="mailto:hello@hrleaders.co" class="text-gray-600 hover:text-purple-600">hello@hrleaders.co</a>
+                </div>
+                <div>
+                    <div class="font-bold mb-1 text-gray-800">Follow</div>
+                    <div class="flex gap-3">
+                        <a href="#" class="text-gray-600 hover:text-red-600"><i class="fab fa-youtube fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-blue-700"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-pink-600"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-facebook fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-500 mt-8">
+                HR Leaders is a digital media platform Shaping the Future of Work, for business and for the lasting benefit of society.<br>
+                &copy; 2025 HR Leaders. All Rights Reserved.
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+     <script src="script.js"></script>
+</body>
+</html>

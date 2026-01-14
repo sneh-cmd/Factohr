@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AI HR Summit 2025</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Barba.js for page transitions -->
+    <script src="https://unpkg.com/@barba/core"></script>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Add Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body data-barba="wrapper">
+   
+    
+    <main data-barba="container" data-barba-namespace="about">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="nav-logo">AI HR</div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle md:hidden">
+                    <button class="hamburger-btn" id="mobileMenuToggle">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-links hidden md:flex">
+                    <li class="dropdown">
+                        <a href="index.html">Home</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="home2.html">Home v2</a></li>
+                            <li><a href="#speakers">Speakers</a></li>
+                            <li><a href="#stats">Stats</a></li>
+                            <li><a href="#ai-workforce">AI Workforce</a></li> 
+                        </ul>
+                    </li>
+                    <li class="dropdown megamenu-dropdown">
+                        <a href="#products">Products</a>
+                        <div class="megamenu">
+                            <div class="megamenu-content">
+                                <div class="megamenu-section">
+                                    <h3>Driver Management</h3>
+                                    <ul>
+                                        <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                        <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                        <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                        <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                    </ul>
+                                </div>
+                                <div class="megamenu-section">
+                                    <h3>Field Management</h3>
+                                    <ul>
+                                        <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                        <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                        <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                        <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="#speakers">Speakers</a></li>
+                </ul>
+
+                <!-- Desktop Register Buttons -->
+                <div class="register-btn hidden md:flex">
+                    <a href="login.html" class="btn btn-login">Log in</a>
+                    <a href="register.html" class="btn btn-register">Register for FREE</a>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <div class="mobile-nav-container">
+                    <ul class="mobile-nav-links">
+                        <li class="mobile-dropdown">
+                            <a href="index.html" class="mobile-nav-link">Home</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="home2.html">Home v2</a></li>
+                                <li><a href="#speakers">Speakers</a></li>
+                                <li><a href="#stats">Stats</a></li>
+                                <li><a href="#ai-workforce">AI Workforce</a></li> 
+                            </ul>
+                        </li>
+                        <li class="mobile-dropdown">
+                            <a href="#products" class="mobile-nav-link">Products</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="mobile-nav-link active">About</a></li>
+                        <li><a href="agenda.html" class="mobile-nav-link">Agenda</a></li>
+                        <li><a href="#speakers" class="mobile-nav-link">Speakers</a></li>
+                    </ul>
+                    
+                    <!-- Mobile Register Buttons -->
+                    <div class="mobile-register-btn">
+                        <a href="login.html" class="btn btn-login w-full mb-3">Log in</a>
+                        <a href="register.html" class="btn btn-register w-full">Register for FREE</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- About Hero Section -->
+        <section class="about-hero">
+            <div class="container">
+                <h1 class="about-title" data-aos="fade-up" data-aos-duration="1000">About the Summit</h1>
+                <div class="about-subtitle" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">Transforming HR with Artificial Intelligence</div>
+            </div>
+            <div class="circle-bg"></div>
+        </section>
+
+        <!-- About Content -->
+        <section class="about-content">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-info" data-aos="fade-right" data-aos-duration="1000">
+                        <h2 class="section-title">What is AI HR Summit?</h2>
+                        <p>The AI HR Summit is the premier conference for HR professionals looking to leverage artificial intelligence in their organizations. This two-day virtual event brings together industry leaders, innovators, and experts to explore how AI is transforming human resources.</p>
+                        
+                        <p>Join us for insightful presentations, panel discussions, and networking opportunities that will help you navigate the future of work. Whether you're just beginning your AI journey or looking to enhance your existing strategies, the AI HR Summit offers valuable insights for all experience levels.</p>
+                        
+                        <div class="event-highlights">
+                            <div class="highlight-item" data-aos="zoom-in" data-aos-delay="100">
+                                <div class="highlight-number">20+</div>
+                                <div class="highlight-text">Expert Speakers</div>
+                            </div>
+                            <div class="highlight-item" data-aos="zoom-in" data-aos-delay="200">
+                                <div class="highlight-number">10+</div>
+                                <div class="highlight-text">Interactive Sessions</div>
+                            </div>
+                            <div class="highlight-item" data-aos="zoom-in" data-aos-delay="300">
+                                <div class="highlight-number">1000+</div>
+                                <div class="highlight-text">Attendees</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image" data-aos="fade-left" data-aos-duration="1000">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Conference Image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Attend Section -->
+        <section class="why-attend">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Why Attend?</h2>
+                
+                <div class="reasons-grid">
+                    <div class="reason-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="reason-icon">🔍</div>
+                        <h3>Discover Latest Trends</h3>
+                        <p>Stay ahead of the curve with insights on the latest AI technologies and trends shaping the future of HR.</p>
+                    </div>
+                    
+                    <div class="reason-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="reason-icon">🤝</div>
+                        <h3>Network with Peers</h3>
+                        <p>Connect with HR professionals, industry experts, and technology providers from around the world.</p>
+                    </div>
+                    
+                    <div class="reason-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="reason-icon">💡</div>
+                        <h3>Practical Solutions</h3>
+                        <p>Gain actionable strategies and practical solutions that you can implement in your organization immediately.</p>
+                    </div>
+                    
+                    <div class="reason-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="reason-icon">🚀</div>
+                        <h3>Transform Your HR</h3>
+                        <p>Learn how to leverage AI to enhance recruitment, employee experience, performance management, and more.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="editions-timeline">
+            <div class="timeline-container">
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">AI HR Summit 2024</h3>
+                        <p class="timeline-description">Focused on AI implementation strategies and case studies from leading organizations.</p>
+                        <div class="timeline-stats">
+                            <span class="stat-tag">500+ Attendees</span>
+                            <span class="stat-tag">15 Speakers</span>
+                            <span class="stat-tag">8 Countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">AI HR Summit 2023</h3>
+                        <p class="timeline-description">Explored the emerging role of AI in talent acquisition and employee development.</p>
+                        <div class="timeline-stats">
+                            <span class="stat-tag">450+ Attendees</span>
+                            <span class="stat-tag">12 Speakers</span>
+                            <span class="stat-tag">6 Countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">AI HR Summit 2022</h3>
+                        <p class="timeline-description">Introduced the concept of AI-powered HR transformation and its potential benefits.</p>
+                        <div class="timeline-stats">
+                            <span class="stat-tag">400+ Attendees</span>
+                            <span class="stat-tag">10 Speakers</span>
+                            <span class="stat-tag">4 Countries</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="about-cta">
+            <div class="container">
+                <h2 data-aos="fade-up">Ready to join us for AI HR Summit 2025?</h2>
+                <p data-aos="fade-up" data-aos-delay="100">Don't miss this opportunity to be part of the future of HR.</p>
+                <a href="index.html#register" class="btn btn-primary" data-aos="fade-up" data-aos-delay="200">Register Now</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span class="logo-text">hr</span>Leaders
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2024 HR Leaders. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-in-out'
+        });
+    </script>
+</body>
+</html> 

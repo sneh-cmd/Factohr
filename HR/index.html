@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HR Summit 2025 - The Future of Work, Now.</title>
+     <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Barba.js for page transitions -->
+    <script src="https://unpkg.com/@barba/core"></script>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Add Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Add AOS CSS CDN for scroll animations -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+<body data-barba="wrapper">
+    <div class="loader">
+        <div class="loader-inner"></div>
+    </div>
+    
+    <main data-barba="container" data-barba-namespace="home">
+        <!-- Hero Section -->
+        <section class="hero" data-aos="fade-up" data-aos-duration="3000">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="logo-container flex flex-col items-center">
+                    <div class="logo">
+                        <span class="logo-text">hr</span>Leaders
+                    </div>
+                    <p class="presents">Presents</p>
+                </div>
+                <h1 class="main-title text-3xl sm:text-5xl md:text-6xl text-center" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI HR Summit 2025</h1>
+                <h2 class="subtitle text-xl sm:text-2xl md:text-3xl text-center" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">The Future of Work, Now.</h2>
+                <div class="event-info flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mt-4">
+                    <span class="date">Dec 3 - 4</span>
+                    <span class="divider hidden sm:block"></span>
+                    <span class="online">100% Online</span>
+                    <span class="divider hidden sm:block"></span>
+                    <span class="free">100% Free</span>
+                </div>
+                <div class="cta-buttons flex flex-col sm:flex-row gap-4 mt-6 items-center justify-center w-full">
+                    <a href="register.html" class="btn btn-primary w-full sm:w-auto">Register for FREE</a>
+                    <a href="#sponsors" class="btn btn-secondary w-full sm:w-auto">Sponsor</a>
+                </div>
+            </div>
+            <div class="circle-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="960" cy="1080" r="900" stroke="#8A2BE2" stroke-opacity="0.9" stroke-width="2" />
+                    <circle cx="960" cy="1080" r="700" stroke="#8A2BE2" stroke-opacity="0.9" stroke-width="2" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="nav-logo">AI HR</div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle md:hidden">
+                    <button class="hamburger-btn" id="mobileMenuToggle">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-links hidden md:flex">
+                    <li class="dropdown">
+                        <a href="index.html" class="active">Home</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="home2.html">Home v2</a></li>
+                            <li><a href="#speakers">Speakers</a></li>
+                            <li><a href="#stats">Stats</a></li>
+                            <li><a href="#ai-workforce">AI Workforce</a></li> 
+                        </ul>
+                    </li>
+                    <li class="dropdown megamenu-dropdown">
+                        <a href="#products">Products</a>
+                        <div class="megamenu">
+                            <div class="megamenu-content">
+                                <div class="megamenu-section">
+                                    <h3>Driver Management</h3>
+                                    <ul>
+                                        <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                        <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                        <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                        <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                    </ul>
+                                </div>
+                                <div class="megamenu-section">
+                                    <h3>Field Management</h3>
+                                    <ul>
+                                        <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                        <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                        <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                        <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="#speakers">Speakers</a></li>
+                </ul>
+
+                <!-- Desktop Register Buttons -->
+                <div class="register-btn hidden md:flex">
+                    <a href="login.html" class="btn btn-login">Log in</a>
+                    <a href="register.html" class="btn btn-register">Register for FREE</a>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div class="mobile-nav-menu" id="mobileNavMenu">
+                <div class="mobile-nav-container">
+                    <ul class="mobile-nav-links">
+                        <li class="mobile-dropdown">
+                            <a href="index.html" class="mobile-nav-link active">Home</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="home2.html">Home v2</a></li>
+                                <li><a href="#speakers">Speakers</a></li>
+                                <li><a href="#stats">Stats</a></li>
+                                <li><a href="#ai-workforce">AI Workforce</a></li> 
+                            </ul>
+                        </li>
+                        <li class="mobile-dropdown">
+                            <a href="#products" class="mobile-nav-link">Products</a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="payroll.html"><i class="fas fa-user"></i> Payroll management</a></li>
+                                <li><a href="hiring-onbording.html"><i class="fas fa-user-friends"></i> Hiring-onbording</a></li>
+                                <li><a href="tracking.html"><i class="fas fa-route"></i> Tracking management</a></li>
+                                <li><a href="employe-self-service.html"><i class="fas fa-box"></i> Employee self-service</a></li>
+                                <li><a href="leave-mgt.html"><i class="fas fa-calendar-check"></i> Attendance & Leave Management</a></li>
+                                <li><a href="expense.html"><i class="fas fa-receipt"></i> Expense Management</a></li>
+                                <li><a href="task-mgt.html"><i class="fas fa-tasks"></i> Task Management</a></li>
+                                <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order Management</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                        <li><a href="agenda.html" class="mobile-nav-link">Agenda</a></li>
+                        <li><a href="#speakers" class="mobile-nav-link">Speakers</a></li>
+                    </ul>
+                    
+                    <!-- Mobile Register Buttons -->
+                    <div class="mobile-register-btn">
+                        <a href="login.html" class="btn btn-login w-full mb-3">Log in</a>
+                        <a href="register.html" class="btn btn-register w-full">Register for FREE</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Speakers Section -->
+        <section id="speakers" class="speakers" data-aos="fade-up" data-aos-duration="3000">
+            <div class="container mx-auto px-4 md:px-8">
+                <h2 class="section-title text-2xl sm:text-3xl md:text-4xl">Previous Speakers</h2>
+                <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+                    <div class="bg-gradient-to-b from-purple-100 to-white rounded-xl p-4 w-full sm:w-60 flex flex-col items-center shadow-lg mb-6 sm:mb-0 border border-purple-200">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Speaker" class="rounded-full w-24 h-24 mb-4 border-4 border-purple-400">
+                        <div class="text-lg font-bold text-gray-800">Amy Reichanadter</div>
+                        <div class="text-sm" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Chief People Officer</div>
+                        <div class="text-xs text-gray-600">Databricks</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-purple-100 to-white rounded-xl p-4 w-full sm:w-60 flex flex-col items-center shadow-lg mb-6 sm:mb-0 border border-purple-200">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Speaker" class="rounded-full w-24 h-24 mb-4 border-4 border-purple-400">
+                        <div class="text-lg font-bold text-gray-800">Joe Cronin</div>
+                        <div class="text-sm" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Chief HR Officer</div>
+                        <div class="text-xs text-gray-600">ICON plc</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-purple-100 to-white rounded-xl p-4 w-full sm:w-60 flex flex-col items-center shadow-lg mb-6 sm:mb-0 border border-purple-200">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Speaker" class="rounded-full w-24 h-24 mb-4 border-4 border-purple-400">
+                        <div class="text-lg font-bold text-gray-800">Maryjo Charbonnier</div>
+                        <div class="text-sm" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Chief HR Officer</div>
+                        <div class="text-xs text-gray-600">Kyndryl</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-purple-100 to-white rounded-xl p-4 w-full sm:w-60 flex flex-col items-center shadow-lg mb-6 sm:mb-0 border border-purple-200">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Speaker" class="rounded-full w-24 h-24 mb-4 border-4 border-purple-400">
+                        <div class="text-lg font-bold text-gray-800">Dave Ulrich</div>
+                        <div class="text-sm" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Thought Partner</div>
+                        <div class="text-xs text-gray-600">The RBL Group</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats & Partners Section -->
+        <section id="stats" class="flex flex-col items-center justify-center mt-16 mb-10" data-aos="fade-up" data-aos-duration="3000">
+            <div class="w-full px-2 sm:px-4 md:px-0 max-w-6xl">
+                <div class="rounded-full p-1" style="background: linear-gradient(90deg, #705cb3, #c97ca1 80%, #f3e8ff 100%);">
+                    <div class="rounded-full bg-gradient-to-br from-[#f8fafc] to-[#f3e8ff] flex flex-col md:flex-row justify-between items-center md:px-10 py-12 shadow-xl backdrop-blur-md">
+                        <div class="flex flex-col items-center flex-1 mb-6 md:mb-0">
+                            <span class="text-4xl md:text-5xl font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">2</span>
+                            <span class="text-base text-gray-600 mt-2 text-center">Action-Packed Days</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 mb-6 md:mb-0">
+                            <span class="text-4xl md:text-5xl font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">16</span>
+                            <span class="text-base text-gray-600 mt-2 text-center">Inspiring Panels</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 mb-6 md:mb-0">
+                            <span class="text-4xl md:text-5xl font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">10,000+</span>
+                            <span class="text-base text-gray-600 mt-2 text-center">Global HR, AI & Data Executives</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 mb-6 md:mb-0">
+                            <span class="text-4xl md:text-5xl font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">90</span>
+                            <span class="text-base text-gray-600 mt-2 text-center">World-Class Speakers</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <span class="text-4xl md:text-5xl font-semibold" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">16</span>
+                            <span class="text-base text-gray-600 mt-2 text-center">Hours of Content</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Partners Row -->
+            <div class="mt-10 flex flex-col items-center w-full">
+                <div class="text-lg text-gray-600 mb-8 text-center">In Partnership With</div>
+                <marquee behavior="scroll" direction="left" scrollamount="8" class="w-full">
+                    <div class="flex flex-row flex-nowrap justify-center items-center gap-x-8 gap-y-4 w-full">
+                        <img src="https://ml.globenewswire.com/Resource/Download/dc7ccb26-8051-46a7-8441-c9ac384f9c77?size=3" alt="Perceptyx" class="h-8 sm:h-10 object-contain inline-block mx-4" />
+                        <img src="https://images.squarespace-cdn.com/content/v1/57e38eac46c3c4b30fb01f60/19c62f08-7691-4b96-b59d-7d1cea38c97e/Atlas+2L.png" alt="Atlas Copilot" class="h-8 sm:h-10 object-contain inline-block mx-4" />
+                        <img src="https://upload.wikimedia.org/wikipedia/en/b/b6/Gloat_logo.png" alt="Gloat" class="h-8 sm:h-10 object-contain inline-block mx-4" />
+                        <img src="https://peoplelogic.in/wp-content/uploads/2022/11/peoplelogic-logo.png" alt="Peoplelogic" class="h-8 sm:h-10 object-contain inline-block mx-4" />
+                        <img src="https://offers.aceup.com/hs-fs/hubfs/AceUp_Logo_black-4.png?width=1839&height=1134&name=AceUp_Logo_black-4.png" alt="Aceup" class="h-8 sm:h-10 object-contain inline-block mx-4" />
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Cornerstone_OnDemand_logo.svg" alt="Cornerstone" class="h-8 sm:h-10 object-contain inline-block mx-4" />
+                    </div>
+                </marquee>
+            </div>
+        </section>
+        <!-- AI Workforce Section -->
+        <section id="ai-workforce" class="flex flex-col items-center justify-center py-20 bg-gray-50" data-aos="fade-up" data-aos-duration="3000">
+            <h2 class="text-center font-bold text-gray-800 text-2xl sm:text-4xl md:text-6xl leading-tight max-w-5xl mx-auto mb-6">
+                Uncover what it takes to<br class="hidden md:block" />
+                architect <span class="bg-gradient-to-r from-purple-400 to-purple-300 text-transparent bg-clip-text">a workforce</span> built for<br class="hidden md:block" />
+                speed, scale, and adaptability in<br class="hidden md:block" />
+                an AI-first world.
+            </h2>
+            <p class="text-center text-gray-600 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-4">
+                The AI HR Summit 2025 is 100% Online and Free, once you've reserved your spot we<br />
+                will send more information on how you can make the best of the event.
+            </p>
+        </section>
+        <!-- SECTION 1: AUTOMATE -->
+        <section class="w-full flex flex-col md:flex-row min-h-[80vh] bg-gray-50">
+            <!-- Left: Text -->
+            <div class="md:w-1/2 w-full flex flex-col justify-center px-8 py-16">
+                <h2 class="text-5xl md:text-6xl font-extrabold mb-8 tracking-wide" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AUTOMATE</h2>
+                <p class="text-gray-700 text-lg leading-relaxed tracking-widest font-light">
+                    Automate the routine and time-consuming HR tasks with HR Software and spend more time working with the organizational goals. Make Employee recruitment, Record management, Employee onboarding, Benefits, Timesheets and other administrative tasks easier with Human Resource Management Software. Customize it according to your HR workflow and work with more ease. Get rid of paper works, capture, store, secure and access information in a more efficient manner. Using HR Software complete the processes in simple steps and channelize efforts to more strategic routes. Open HRMS automate HR management tasks and improve the productivity of the workforce.
+                </p>
+            </div>
+            <!-- Right: Fixed Background Image with Overlay and Outlined Text -->
+            <div class="md:w-1/2 w-full relative min-h-[400px] flex items-center justify-center">
+                <div
+                    class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80'); background-attachment: fixed;">
+                    <div class="absolute inset-0 opacity-40" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)"></div>
+                </div>
+                <div class="relative z-10 w-full flex items-center justify-center">
+                    <div class="border border-purple-600 px-12 py-6 bg-white bg-opacity-90">
+                        <span class="text-purple-800 text-5xl md:text-6xl tracking-[0.2em] font-light" style="letter-spacing: 0.15em;">
+                            AUTOMATE
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION 2: STRATEGIC MANAGEMENT (Image Left, Text Right) -->
+        <section class="w-full flex flex-col md:flex-row min-h-[80vh] bg-gray-50">
+            <!-- Left: Fixed Background Image with Overlay and Outlined Text -->
+            <div class="md:w-1/2 w-full relative min-h-[400px] flex items-center justify-center order-2 md:order-1">
+                <div
+                    class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('https://images.unsplash.com/photo-1515168833906-d2a3b82b302b?auto=format&fit=crop&w=800&q=80'); background-attachment: fixed;">
+                    <div class="absolute inset-0 opacity-40" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)"></div>
+                </div>
+                <div class="relative z-10 w-full flex items-center justify-center">
+                    <div class="border border-purple-600 px-8 py-6 bg-white bg-opacity-90">
+                        <span class="text-purple-800 text-4xl md:text-5xl tracking-[0.15em] font-light" style="letter-spacing: 0.12em;">
+                            STRATEGIC<br>MANAGEMENT
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- Right: Text -->
+            <div class="md:w-1/2 w-full flex flex-col justify-center px-8 py-16 order-1 md:order-2">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8 tracking-wide" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">STRATEGIC MANAGEMENT</h2>
+                <p class="text-gray-700 text-lg leading-relaxed tracking-widest font-light">
+                    Support long-term business goals and milestones with a strategic human resource management framework. Focus on long-term resource mobilization according to the organization's goals and the evolving nature of work. Using HR Software, plan and implement employee quality improvement programs, appraisal, appreciation, and rewards; determine how they are integrated into the overall business strategy. From employee recruitment to retirement, Open HRMS helps you to plan a strategic framework for each individual which will be beneficial for both the employee and the organization.
+                </p>
+            </div>
+        </section>
+        
+        <!-- SECTION 3: EMPLOYEE ENGAGEMENT -->
+        <section class="w-full flex flex-col md:flex-row min-h-[80vh] bg-gray-50">
+            <!-- Left: Text -->
+            <div class="md:w-1/2 w-full flex flex-col justify-center px-8 py-16">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8 tracking-wide" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EMPLOYEE ENGAGEMENT</h2>
+                <p class="text-gray-700 text-lg leading-relaxed tracking-widest font-light">
+                    Let the employee manage themselves, you just correct the pathways. Active engagement of workforce with the organizational goals determines business results; Open HRMS is an excellent solution to enhance the employee participation at all possible levels. Employee self-service portals and enterprise social platforms to be connected with, Gamification, Appraisal methods and Feedback systems to be informed of, Employee Benefits and quality improvements methods to be updated with; Open HRMS catalyze the employee engagement and promote self-directed work culture.
+                </p>
+            </div>
+            <!-- Right: Fixed Background Image with Overlay and Outlined Text -->
+            <div class="md:w-1/2 w-full relative min-h-[400px] flex items-center justify-center">
+                <div
+                    class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80'); background-attachment: fixed;">
+                    <div class="absolute inset-0 opacity-40" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)"></div>
+                </div>
+                <div class="relative z-10 w-full flex items-center justify-center">
+                    <div class="border border-purple-600 px-8 py-6 bg-white bg-opacity-90">
+                        <span class="text-purple-800 text-4xl md:text-5xl tracking-[0.15em] font-light" style="letter-spacing: 0.12em;">
+                            EMPLOYEE<br>ENGAGEMENT
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION 4: ANALYZE AND IMPROVE (Image Left, Text Right) -->
+        <section class="w-full flex flex-col md:flex-row min-h-[80vh] bg-gray-50">
+            <!-- Left: Fixed Background Image with Overlay and Outlined Text -->
+            <div class="md:w-1/2 w-full relative min-h-[400px] flex items-center justify-center order-2 md:order-1">
+                <div
+                    class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80'); background-attachment: fixed;">
+                    <div class="absolute inset-0 opacity-40" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)"></div>
+                </div>
+                <div class="relative z-10 w-full flex items-center justify-center">
+                    <div class="border border-purple-600 px-8 py-6 bg-white bg-opacity-90">
+                        <span class="text-purple-800 text-4xl md:text-5xl tracking-[0.15em] font-light" style="letter-spacing: 0.12em;">
+                            ANALYZE<br>AND IMPROVE
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- Right: Text -->
+            <div class="md:w-1/2 w-full flex flex-col justify-center px-8 py-16 order-1 md:order-2">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8 tracking-wide" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ANALYZE AND IMPROVE</h2>
+                <p class="text-gray-700 text-lg leading-relaxed tracking-widest font-light">
+                    From recruitment to retention, master the huge volume of HR data and perfectly utilize it to reap the maximum productivity. Using Human Resource Management System get insight into employee performance, analysis of leaves and absence, enhance employee recruitment process and find better quality candidates, evaluate employee engagement and take the swift decision. Open HRMS BI reports, drill down tables, pie chart and bar diagrams gives a holistic as well as categorized reports of HR assets. Be informed and work for the long-term goals.
+                </p>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="bg-gray-100 text-gray-800 py-12 px-8" data-aos="fade-up" data-aos-duration="3000">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <div class="rounded-lg px-2 py-1 text-white font-bold text-lg" style="background: linear-gradient(to right, #705cb3, #c97ca1 100%)">AIHR</div>
+                    <span class="ml-2 font-semibold text-gray-800">Human-Centric. AI-Enabled</span>
+                </div>
+                <div class="mb-4 md:mb-0">
+                    <div class="font-bold mb-1 text-gray-800">Contact</div>
+                    <form class="flex flex-col md:flex-row items-center w-full max-w-xl gap-4">
+                        <input type="email" placeholder="Your Email Address" class="w-full md:flex-1 px-4 py-3 rounded-md bg-white text-gray-800 placeholder-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+                        <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-md btn-primary text-white font-bold tracking-widest transition">Sign Up</button>
+                    </form>
+                    <a href="mailto:hello@hrleaders.co" class="text-gray-600 hover:text-purple-600">hello@hrleaders.co</a>
+                </div>
+                <div>
+                    <div class="font-bold mb-1 text-gray-800">Follow</div>
+                    <div class="flex gap-3">
+                        <a href="#" class="text-gray-600 hover:text-red-600"><i class="fab fa-youtube fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-blue-700"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-pink-600"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-facebook fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-500 mt-8">
+                HR Leaders is a digital media platform Shaping the Future of Work, for business and for the lasting benefit of society.<br>
+                &copy; 2025 HR Leaders. All Rights Reserved.
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <!-- Add AOS JS CDN and initialize -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

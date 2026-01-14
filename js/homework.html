@@ -1,0 +1,27 @@
+<html>
+	<head>
+		<style>
+		</style>
+	</head>
+	<body>
+		<h1 id="divas"></h1>
+		<h1 id="tem"></h1>
+		<h1 id="teme"></h1>
+		<h1 id="pre"></h1>
+		<script>
+			const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+			const d = new Date();
+			let day = days[d.getDay()];
+			let m = d.getMonth()+1;
+			
+			document.getElementById("divas").innerHTML = "Today is :" + day + ".";
+			
+			document.getElementById("tem").innerHTML = "Current time is :" + d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
+			
+			document.getElementById("teme").innerHTML = "Current date is :" + m + "-" +d.getDate()  + "-" + d.getFullYear() + " or " + m + "/" +d.getDate()  + "/" + d.getFullYear() ;
+			
+			document.getElementById("pre").innerHTML = "Another way of Current date is :" +d.getDate()  + "-" + m + "-" + d.getFullYear() + " or " + d.getDate() + "/" + m + "/" + d.getFullYear() ;
+		</script>
+	</body>
+</html>

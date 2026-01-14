@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>table of 15</title>
+  </head>
+  <body>
+    <h1 id="demo"></h1>
+    <h1 id="demo1"></h1>
+    <h1 id="demo2"></h1>
+    <h1 id="demo3"></h1>
+    <h1 id="demo4"></h1>
+    <script>
+      let ab = " ";
+      let counter = 1;
+      for (let a = 12; a <= Infinity; a += 12) {
+        if (counter == 11) {
+          break;
+        }
+        ab += "12 * " + counter++ + "=" + a + "<br>";
+      }
+      document.getElementById("demo").innerHTML = ab;
+
+      /* let num = prompt("enter a number");
+
+        if (num % 3 === 0) {
+            console.log(num,"is multiple of 3")     
+        } else{
+            console.log(num,"is not a multiple of 3")
+        }
+
+        let score = 91;
+        let grade;
+        if (score >= 90 && score <= 100) {
+            grade = "A"
+        } else if (score >= 70 && score <= 89) {
+            grade = "B"
+        } else if (score >= 60 && score <= 69) {
+            grade = "C"
+        } else if (score >= 50 && score <= 59) {
+            grade = "D"
+        } else if (score >= 0 && score <= 49) {
+            grade = "F"
+        }
+
+        document.getElementById("demo1").innerHTML = "according to your scores, your grade was : " + grade; */
+
+      let aa = { animal: "lion", bird: "sparow" };
+
+      let bb = [{ color: "red" }, { shape: "square" }];
+
+      function human(s, i) {
+        this.name = s;
+        this.age = i;
+      }
+
+      let me = new human("sneha", 25);
+
+      document.getElementById("demo2").innerHTML =
+        aa.animal + " " + bb[0].color + " " + me.name;
+
+      for (let i = 0; i <= 100; i++) {
+        if (i % 2 !== 0) {
+          console.log(i);
+        } else {
+        }
+      }
+      let marks = [85, 97, 44, 37, 76, 60];
+      let sum = 0;
+      for (let val of marks) {
+        sum += val;
+      }
+      let avg = sum / marks.length;
+      document.getElementById("demo3").innerHTML = avg;
+
+      let items = [250, 645, 300, 900, 50];
+      let i = 0;
+      for (let val of items) {
+        console.log(val);
+        let offer = val / 10;
+        items[i] = items[i] - offer;
+        console.log(items[i]);
+        i++;
+      }
+
+      function countW(str) {
+        let count = 0;
+        for (let char of str) {
+          if (
+            char === "a" ||
+            char === "e" ||
+            char === "i" ||
+            char === "o" ||
+            char === "u"
+          ) {
+            count++;
+          }
+        }
+        console.log(count);
+      };
+      let name =["bituli","chaku","snehu","didali"]
+      function hey(){
+        let randomAx = Math.floor(Math.random()*4)
+        return name[randomAx]
+      }
+      document.getElementById("demo4").innerHTML= hey()
+    </script>
+  </body>
+</html>
